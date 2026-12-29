@@ -96,6 +96,7 @@ const primaryRoutes = [
 const claimRoutes = [
   ["claims-overview", "Claim summary"],
   ["claims-explorer", "Claim explorer"],
+  ["claims-patterns", "Cross-claim patterns"],
   ["claims-validate", "Validate claims"],
 ];
 const toolRoutes = [
@@ -749,8 +750,48 @@ function renderTour() {
     ${btn(t("tour_next"), "tour-next", ctx.tourIdx === tourSteps.length - 1 ? "disabled" : "")}</div>`;
 }
 
+async function viewClaimsPatterns() {
+  const b = currentBatch();
+  if (!b) return titleBar("Cross-claim patterns", "No claims batch loaded yet.") + empty("Run a batch to analyze cross-claim patterns.");
+  const [rep, linkRes] = await Promise.all([
+    api("/api/patterns/analyze?" + qs({ batch: b.id })),
+    api("/api/claims/policy-links?" + qs({ batch: b.id })),
+  ]);
+  const linkByFid = new Map((linkRes.links || []).map(l => [l.finding_id, l]));
+  const stats = `<section class="stats">${card("Lines analyzed", n(rep.lines_analyzed), sourceName(rep.provenance), "claims")
+    + card("Pattern indicators", n(rep.total_findings), "Review leads only", "risk")
+    + card("Exact / Near Dupes", n((rep.by_pattern?.EXACT_DUPLICATE || 0) + (rep.by_pattern?.NEAR_DUPLICATE || 0)), "Across distinct claim IDs", "shield")
+    + card("Split / Frequency", n((rep.by_pattern?.SPLIT_BILLING || 0) + (rep.by_pattern?.ROLLING_FREQUENCY || 0)), "Multi-day windows", "clock")}</section>`;
+  const rows = (rep.findings || []).slice(0, 60).map(pf => {
+    const lnk = linkByFid.get(pf.finding_id);
+    const polHtml = lnk?.linked
+      ? `${badge(lnk.policy_title || lnk.policy_id, "info")}<small>v${e(lnk.policy_version || "")} · eff ${e(lnk.effective_date || "")}</small>`
+      : `<small class="muted">Unverified indicator — no matching policy</small>`;
+    const auditHref = `<a class="text-link" data-audit-module="claims" data-audit-item="${e(pf.finding_id)}" href="#audit">Review in queue${icon("arrow")}</a>`;
+    return tr([
+      `<strong>${e(pf.pattern_type)}</strong><small>${e(pf.code)} · ${e(pf.provider_id)} · ${e(pf.beneficiary_id)}</small>
+       <details><summary>Evidence &amp; legitimate explanations</summary><div class="explain" data-source-text>
+         <p>${e(pf.supporting_evidence)}</p>
+         <small><strong>Related claims:</strong> ${e((pf.related_claim_ids || []).join(", ") || "Cohort-level")}</small><br>
+         <small><strong>Legitimate explanations:</strong> ${e((pf.legitimate_explanations || []).join(" · "))}</small><br>
+         <small><strong>Action:</strong> ${e(pf.recommended_action)}</small>
+       </div></details>`,
+      badge(pf.severity, pf.severity === "High" ? "warn" : "info"),
+      polHtml,
+      auditHref,
+    ]);
+  }).join("");
+  const exp = `<a class="button secondary" data-download="patterns-${e(b.id)}.csv" href="/api/patterns/export?${qs({ batch: b.id })}">${icon("download")}${e(t("btn_export_csv"))}</a>`;
+  return titleBar("Cross-claim patterns", "Deterministic review indicators across distinct claims — never proof of fraud or automatic denials.", exp, claimNav("claims-patterns"))
+    + stats
+    + panel("Pattern indicators", `${n(rep.total_findings)} indicators for batch ${b.name}`,
+      rows ? tbl(["Pattern & Evidence", "Severity", "Linked Policy", "Action"], rows, "Cross-claim patterns")
+           : empty("No cross-claim patterns detected in this batch."));
+}
+
 const views = {
   home: viewHome, "claims-overview": viewClaimsOverview, "claims-explorer": viewClaimsExplorer,
+  "claims-patterns": viewClaimsPatterns,
   "claims-validate": viewClaimsValidate, "claims-studio": viewClaimsStudio,
   "claims-registry": viewClaimsRegistry, "claims-reload": viewClaimsReload,
   "claims-bench": viewClaimsBench, "claims-sources": viewClaimsSources,

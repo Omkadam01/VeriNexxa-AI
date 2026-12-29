@@ -70,6 +70,7 @@ class AuditStore:
         self.priority_config_path = self.path.parent / "priority_config.json"
         self._pattern_cache: dict[str, dict] = {}
         self._batch_findings_cache: dict[tuple[str, int], list[dict]] = {}
+        self._base_items_cache: dict[tuple, list[dict]] = {}
         with closing(self._conn()) as db:
             db.executescript("""
                 PRAGMA journal_mode=WAL;
@@ -138,6 +139,8 @@ class AuditStore:
                 raise ValueError(f"Priority weight '{k}' must be an integer between 0 and 100.")
             current[k] = v
         payload = current | {"updated_at": _now(), "updated_by": str(actor or "admin").strip()[:80]}
+        # Also clear cached base items when priority weights change
+        self._base_items_cache.clear()
         write_json(self.priority_config_path, current)
         return payload
 
@@ -262,140 +265,163 @@ class AuditStore:
         findings_per_batch: int = 500,
     ) -> list[dict]:
         weights = self.priority_weights()
-        overrides = self.states()
-        items: list[dict] = []
-
-        # 1. Claims findings across batches (uncapped beyond configurable per-batch guard)
         batches = workspace.batches()
         if batch_id:
             selected_batches = [b for b in batches if b["id"] == batch_id]
         else:
             selected_batches = batches[:max(1, min(50, max_batches))]
         per_batch_limit = max(1, min(10_000, findings_per_batch))
-        for b in selected_batches:
-            ck = (b["id"], per_batch_limit)
-            rows = self._batch_findings_cache.get(ck)
-            if rows is None:
-                rows = workspace.first_findings(b["id"], per_batch_limit)
-                if len(self._batch_findings_cache) > 12:
-                    self._batch_findings_cache.clear()
-                self._batch_findings_cache[ck] = rows
-            for f in rows:
-                fid = f"CLM-{b['id']}-{f['row']}-{f['rule_id']}"
-                if f["category"] == "PTP" and f.get("indicator") == 0:
-                    prio = weights["claims_ptp_ind0"]
-                elif f["category"] == "MUE":
-                    prio = weights["claims_mue"]
-                elif f["category"] == "PTP":
-                    prio = weights["claims_ptp_ind1"]
-                else:
-                    prio = weights["claims_other"]
-                items.append({
-                    "item_id": fid,
-                    "module": "claims",
-                    "batch_id": b["id"],
-                    "category": f.get("category", "CLAIM"),
-                    "rule_id": f.get("rule_id", ""),
-                    "title": f"{f['category']} · {f['rule_id']} (Claim {f['claim_id']})",
-                    "summary": f["reason"],
-                    "source": f"{f.get('source') or ''} · {f.get('version') or ''} · {f.get('quarter') or ''}",
-                    "priority_score": prio,
-                    "priority_label": _priority_label(prio),
-                    "provenance": b.get("provenance", "UNVERIFIED"),
-                })
 
-        # 1b. Cross-claim pattern indicators (from latest selected batch, bounded safely)
-        if selected_batches:
-            try:
-                from .engine import read_claims
-                from .patterns import detect_patterns
-                pat_batch = selected_batches[0]
-                if pat_batch.get("lines", 0) <= 25_000:
-                    folder, _ = workspace.get_batch(pat_batch["id"])
-                    pat_id = pat_batch["id"]
-                    pat_rep = self._pattern_cache.get(pat_id)
-                    if pat_rep is None:
-                        raw_path = folder / "raw.csv.gz"
-                        if raw_path.is_file():
-                            pat_rep = detect_patterns(
-                                read_claims(raw_path),
-                                provenance=pat_batch.get("provenance", "UNVERIFIED"),
-                            )
-                            if len(self._pattern_cache) > 16:
-                                self._pattern_cache.clear()
-                            self._pattern_cache[pat_id] = pat_rep
-                    if pat_rep:
-                        pat_prio = weights["claims_pattern"]
-                        for pf in pat_rep["findings"][:100]:
-                            items.append({
-                                "item_id": pf["finding_id"],
-                                "module": "claims",
-                                "batch_id": pat_batch["id"],
-                                "category": pf["pattern_type"],
-                                "rule_id": pf["code"],
-                                "title": f"{pf['pattern_type']} · {pf['code']} ({pf['provider_id']})",
-                                "summary": pf["supporting_evidence"],
-                                "source": f"Pattern detector · {', '.join(pf['related_claim_ids'][:4]) or 'cohort'}",
-                                "priority_score": max(pat_prio, pf["priority_score"]) if pf["severity"] == "High" else pat_prio,
-                                "priority_label": _priority_label(max(pat_prio, pf["priority_score"]) if pf["severity"] == "High" else pat_prio),
-                                "provenance": pf["provenance"],
+        # Cache key automatically invalidates on new/changed batches, policy count, risk rows, or weights
+        cache_key = (
+            tuple(b["id"] for b in selected_batches),
+            per_batch_limit,
+            policy_store.summary().get("total_policies", 0) if not batch_id else -1,
+            risk_store.latest().get("rows_total", 0) if not batch_id else -1,
+            tuple(sorted(weights.items())),
+        )
+        base_items = self._base_items_cache.get(cache_key)
+        if base_items is None:
+            base_items = []
+            for b in selected_batches:
+                ck = (b["id"], per_batch_limit)
+                rows = self._batch_findings_cache.get(ck)
+                if rows is None:
+                    rows = workspace.first_findings(b["id"], per_batch_limit)
+                    if len(self._batch_findings_cache) > 12:
+                        self._batch_findings_cache.clear()
+                    self._batch_findings_cache[ck] = rows
+                for f in rows:
+                    fid = f"CLM-{b['id']}-{f['row']}-{f['rule_id']}"
+                    if f["category"] == "PTP" and f.get("indicator") == 0:
+                        prio = weights["claims_ptp_ind0"]
+                    elif f["category"] == "MUE":
+                        prio = weights["claims_mue"]
+                    elif f["category"] == "PTP":
+                        prio = weights["claims_ptp_ind1"]
+                    else:
+                        prio = weights["claims_other"]
+                    base_items.append({
+                        "item_id": fid,
+                        "module": "claims",
+                        "batch_id": b["id"],
+                        "category": f.get("category", "CLAIM"),
+                        "rule_id": f.get("rule_id", ""),
+                        "title": f"{f['category']} · {f['rule_id']} (Claim {f['claim_id']})",
+                        "summary": f["reason"],
+                        "source": f"{f.get('source') or ''} · {f.get('version') or ''} · {f.get('quarter') or ''}",
+                        "priority_score": prio,
+                        "priority_label": _priority_label(prio),
+                        "provenance": b.get("provenance", "UNVERIFIED"),
+                    })
+
+            # Cross-claim pattern indicators (cached per batch)
+            if selected_batches:
+                try:
+                    from .engine import read_claims
+                    from .patterns import detect_patterns
+                    pat_batch = selected_batches[0]
+                    if pat_batch.get("lines", 0) <= 25_000:
+                        folder, _ = workspace.get_batch(pat_batch["id"])
+                        pat_id = pat_batch["id"]
+                        pat_rep = self._pattern_cache.get(pat_id)
+                        if pat_rep is None:
+                            raw_path = folder / "raw.csv.gz"
+                            if raw_path.is_file():
+                                pat_rep = detect_patterns(
+                                    read_claims(raw_path),
+                                    provenance=pat_batch.get("provenance", "UNVERIFIED"),
+                                )
+                                if len(self._pattern_cache) > 16:
+                                    self._pattern_cache.clear()
+                                self._pattern_cache[pat_id] = pat_rep
+                        if pat_rep:
+                            pat_prio = weights["claims_pattern"]
+                            for pf in pat_rep["findings"][:100]:
+                                eff_prio = max(pat_prio, pf["priority_score"]) if pf["severity"] == "High" else pat_prio
+                                base_items.append({
+                                    "item_id": pf["finding_id"],
+                                    "module": "claims",
+                                    "batch_id": pat_batch["id"],
+                                    "category": pf["pattern_type"],
+                                    "rule_id": pf["code"],
+                                    "title": f"{pf['pattern_type']} · {pf['code']} ({pf['provider_id']})",
+                                    "summary": pf["supporting_evidence"],
+                                    "source": f"Pattern detector · {', '.join(pf['related_claim_ids'][:4]) or 'cohort'}",
+                                    "priority_score": eff_prio,
+                                    "priority_label": _priority_label(eff_prio),
+                                    "provenance": pf["provenance"],
+                                })
+                except Exception:
+                    pass
+
+            if not batch_id:
+                for svc in policy_store.services():
+                    comp = policy_store.compare(svc)
+                    for p in comp["policies"]:
+                        if p["variations"]:
+                            fid = f"POL-{p['id']}"
+                            prio = weights["policy_prior_auth"] if p["prior_auth_required"] else weights["policy_other"]
+                            base_items.append({
+                                "item_id": fid,
+                                "module": "policy",
+                                "batch_id": "",
+                                "category": "POLICY_VARIATION",
+                                "rule_id": p["id"],
+                                "title": f"{p['payer']} vs. {comp['baseline_payer']} · {svc}",
+                                "summary": "; ".join(p["variations"]),
+                                "source": f"Policy v{p['version']} · {p['source_section']}",
+                                "priority_score": prio,
+                                "priority_label": _priority_label(prio),
+                                "provenance": p["provenance"],
                             })
-            except Exception:
-                pass
+                for rf in risk_store.latest().get("findings", [])[:2000]:
+                    if rf["priority"] == "High":
+                        prio = weights["risk_high"]
+                    elif rf["category"] == "STATISTICAL_ANOMALY":
+                        prio = weights["risk_statistical"]
+                    else:
+                        prio = weights["risk_other"]
+                    base_items.append({
+                        "item_id": rf["id"],
+                        "module": "risk",
+                        "batch_id": "",
+                        "category": rf.get("category", "RISK"),
+                        "rule_id": rf.get("ms_drg", ""),
+                        "title": f"{rf['hospital_name']} · MS-DRG {rf['ms_drg']} ({rf['category']})",
+                        "summary": rf["reason"],
+                        "source": ", ".join(rf.get("methods") or []),
+                        "priority_score": prio,
+                        "priority_label": _priority_label(prio),
+                        "provenance": rf["provenance"],
+                    })
 
-        # 2. Policy variation findings (compared against Medicare baseline)
-        if not batch_id:
-            for svc in policy_store.services():
-                comp = policy_store.compare(svc)
-                for p in comp["policies"]:
-                    if p["variations"]:
-                        fid = f"POL-{p['id']}"
-                        prio = weights["policy_prior_auth"] if p["prior_auth_required"] else weights["policy_other"]
-                        items.append({
-                            "item_id": fid,
-                            "module": "policy",
-                            "batch_id": "",
-                            "category": "POLICY_VARIATION",
-                            "rule_id": p["id"],
-                            "title": f"{p['payer']} vs. {comp['baseline_payer']} · {svc}",
-                            "summary": "; ".join(p["variations"]),
-                            "source": f"Policy v{p['version']} · {p['source_section']}",
-                            "priority_score": prio,
-                            "priority_label": _priority_label(prio),
-                            "provenance": p["provenance"],
-                        })
+            # Pre-sort default priority order once!
+            base_items.sort(key=lambda x: (-x["priority_score"], x["module"], x["item_id"]))
+            if len(self._base_items_cache) > 8:
+                self._base_items_cache.clear()
+            self._base_items_cache[cache_key] = base_items
 
-        # 3. Risk anomaly leads (no hard 40-row cap)
-        if not batch_id:
-            for rf in risk_store.latest().get("findings", [])[:2000]:
-                if rf["priority"] == "High":
-                    prio = weights["risk_high"]
-                elif rf["category"] == "STATISTICAL_ANOMALY":
-                    prio = weights["risk_statistical"]
-                else:
-                    prio = weights["risk_other"]
-                items.append({
-                    "item_id": rf["id"],
-                    "module": "risk",
-                    "batch_id": "",
-                    "category": rf.get("category", "RISK"),
-                    "rule_id": rf.get("ms_drg", ""),
-                    "title": f"{rf['hospital_name']} · MS-DRG {rf['ms_drg']} ({rf['category']})",
-                    "summary": rf["reason"],
-                    "source": ", ".join(rf.get("methods") or []),
-                    "priority_score": prio,
-                    "priority_label": _priority_label(prio),
-                    "provenance": rf["provenance"],
-                })
-
-        for item in items:
-            ov = overrides.get(item["item_id"])
-            item["status"] = ov["status"] if ov else "Open"
-            item["disposition"] = ov["disposition"] if ov else "Unreviewed"
-            item["assignee"] = ov["assignee"] if ov else ""
-            item["reviewer"] = ov["reviewer"] if ov else None
-            item["comment"] = ov["comment"] if ov else ""
-            item["updated_at"] = ov["updated_at"] if ov else None
+        # Overlay LIVE SQLite review state every call (never stale dispositions/statuses!)
+        overrides = self.states()
+        if not overrides:
+            return [dict(i, status="Open", disposition="Unreviewed", assignee="", reviewer=None, comment="", updated_at=None)
+                    for i in base_items]
+        items = []
+        for i in base_items:
+            ov = overrides.get(i["item_id"])
+            if ov:
+                items.append(dict(
+                    i,
+                    status=ov["status"],
+                    disposition=ov["disposition"],
+                    assignee=ov["assignee"],
+                    reviewer=ov["reviewer"],
+                    comment=ov["comment"],
+                    updated_at=ov["updated_at"],
+                ))
+            else:
+                items.append(dict(i, status="Open", disposition="Unreviewed", assignee="", reviewer=None, comment="", updated_at=None))
         return items
 
     def build_queue(

@@ -44,6 +44,12 @@ from .engine import read_claims
 from .i18n import SUPPORTED_LANGUAGES
 from .patterns import PatternConfig, detect_patterns, export_patterns_csv
 from .policy import PolicyStore
+from .policy_intel import (
+    detect_conflicts,
+    link_findings_to_policies,
+    retrieve_policies,
+    simulate_policy_change,
+)
 from .registry import compare
 from .risk import RiskStore
 from .studio import Draft, author, explain
@@ -392,6 +398,32 @@ def create_server(port: int, platform: VeriNexxaPlatform, bind_host: str = "127.
                 if url.path == "/api/policy/compare":
                     svc = params.get("service") or next(iter(view.policy.services()), "")
                     return self.json(view.policy.compare(svc))
+                if url.path == "/api/policy/retrieve":
+                    all_pols = [view.policy.get_policy(p["id"]) for p in view.policy.list_policies()]
+                    return self.json(retrieve_policies(
+                        all_pols,
+                        question=params.get("q", ""),
+                        as_of=params.get("as_of") or None,
+                        service=params.get("service", ""),
+                        jurisdiction=params.get("jurisdiction") or None,
+                        provider_type=params.get("provider_type") or None,
+                        top_k=int(params.get("top_k", 5)),
+                    ))
+                if url.path == "/api/policy/conflicts":
+                    all_pols = [view.policy.get_policy(p["id"]) for p in view.policy.list_policies()]
+                    return self.json({
+                        "as_of": params.get("as_of") or None,
+                        "conflicts": detect_conflicts(all_pols, as_of=params.get("as_of") or None),
+                    })
+                if url.path == "/api/claims/policy-links":
+                    bid = params.get("batch") or (app.batches()[0]["id"] if app.batches() else "")
+                    if not bid:
+                        return self.json({"batch_id": "", "links": []})
+                    folder, bmeta = app.get_batch(bid)
+                    pat = detect_patterns(read_claims(folder / "raw.csv.gz"), provenance=bmeta.get("provenance", "UNVERIFIED"))
+                    all_pols = [view.policy.get_policy(p["id"]) for p in view.policy.list_policies()]
+                    links = link_findings_to_policies(pat["findings"][:100], all_pols)
+                    return self.json({"batch_id": bid, "total": len(links), "links": links})
                 # Risk endpoints
                 if url.path == "/api/risk/summary":
                     return self.json(view.risk.latest())
@@ -673,11 +705,17 @@ def create_server(port: int, platform: VeriNexxaPlatform, bind_host: str = "127.
             if route == "/api/benchmark":
                 app.start_benchmark(int(data.get("lines", 20_000)))
                 return self.json({"state": "running"}, 202)
-            # Policy RAG Q&A
+            # Policy RAG Q&A & Impact Simulation
             if route == "/api/policy/ask":
                 return self.json(platform.policy.answer(
                     data.get("question", ""), data.get("service", ""), data.get("mode", "offline"),
                 ))
+            if route == "/api/policy/simulate":
+                old_p = platform.policy.get_policy(data.get("policy_old_id", ""))
+                new_p = platform.policy.get_policy(data.get("policy_new_id", ""))
+                bid = data.get("batch") or (app.batches()[0]["id"] if app.batches() else "")
+                claims_df = read_claims(app.get_batch(bid)[0] / "raw.csv.gz") if bid else pd.DataFrame()
+                return self.json(simulate_policy_change(old_p, new_p, claims_df))
             # Risk reset
             if route == "/api/risk/reset":
                 return self.json(platform.risk.reset_demo())
