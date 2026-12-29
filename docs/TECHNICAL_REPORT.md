@@ -1,7 +1,10 @@
 # VeriNexxa AI — Technical Report (v1.0.0)
 
 **Platform:** Independent Enterprise Healthcare Payment Integrity & Claims Intelligence Platform  
-**Official Repository:** `https://github.com/Omkadam01/VeriNexxa-AI` *(private pending final release confirmation)*  
+**Official Repository:** [Omkadam01/VeriNexxa-AI](https://github.com/Omkadam01/VeriNexxa-AI) (public)  
+**Stable Release:** [v1.0.0](https://github.com/Omkadam01/VeriNexxa-AI/releases/tag/v1.0.0)  
+**Live Public Demo:** [verinexxa-ai.onrender.com](https://verinexxa-ai.onrender.com/) (read-only synthetic demonstration)  
+**Software License:** [MIT](../LICENSE) — Copyright © 2026 Om Kiran Kadam  
 **Report Date:** 2026-12-29  
 
 ---
@@ -60,10 +63,10 @@ Python ThreadingHTTPServer + AuthManager (platform_app.py, auth.py)
 
 ## 6. Security Architecture
 
-- 3-tier role gate (unauthenticated → login screen only; evaluator → read-only synthetic; admin → mutations & live AI).
+- Configurable access modes: the public release provides a read-only synthetic demonstration; authenticated operator workflows support controlled review, mutations and optional live AI where authorized.
 - PBKDF2-HMAC-SHA256 password hashing (260k iterations), HMAC-SHA256 signed `HttpOnly; SameSite=Lax; Secure` cookies, CSRF protection, server-side logout revocation, brute-force lockout (5 fails / 15 min).
 - Strict `Host`/`Origin` validation, upload byte caps, formula-safe CSV exports, prompt-injection guards, zero PHI sent to external LLMs.
-- `31/31` live HTTPS security checks verified on `https://verinexxa-demo.onrender.com`.
+- Historical security audit: 31/31 HTTPS checks passed on an earlier authenticated demonstration configuration. The independent public release uses read-only mode; release verification reported successful health and read-only endpoints, with write routes returning HTTP 403.
 
 ## 7. Genuine Limitations & Non-Claims
 
@@ -72,9 +75,12 @@ Python ThreadingHTTPServer + AuthManager (platform_app.py, auth.py)
 3. **Licensed CMS PTP archives pending** — combined official PTP+MUE evaluation requires accepting AMA CPT license terms.
 4. **Render free-tier constraints** — 15-minute idle spin-down (~50 s cold start) and ephemeral container SQLite storage.
 5. **Gemini HTTP 503 observed during prior live test** — Groq (`openai/gpt-oss-20b`) passed live; circuit breaker + offline fallback protect reliability.
-6. **Software licensing** — MIT `LICENSE` draft prepared; pending final contributor and third-party rights confirmation prior to public release.
 
-## 8. Future Opportunities
+## 8. Software License & Third-Party Rights
+
+VeriNexxa AI's original software is publicly released under the [MIT License](../LICENSE), Copyright © 2026 Om Kiran Kadam. Third-party dependencies, data and referenced materials retain their respective licensing and usage conditions; see [Third-Party Notices](../THIRD_PARTY_NOTICES.md) and [Policy Provenance](POLICY_PROVENANCE.md). Restricted CMS NCCI PTP archives and AMA CPT descriptions are not distributed.
+
+## 9. Future Opportunities
 
 - Persistent managed Postgres for multi-analyst audit durability.
 - Integration of licensed CMS PTP archives and full native CMS Hospital MRF parsers.
