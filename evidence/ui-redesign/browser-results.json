@@ -1,0 +1,336 @@
+{
+  "phase": "after",
+  "routes": [
+    {
+      "route": "home",
+      "title": "Workspace overview",
+      "headings": [
+        "Latest claim outcomes",
+        "Prioritized findings",
+        "Recent review activity"
+      ],
+      "controls": 11,
+      "tables": 0,
+      "charts": 0
+    },
+    {
+      "route": "claims-overview",
+      "title": "Claims Intelligence",
+      "headings": [
+        "Line outcomes",
+        "Findings by rule type"
+      ],
+      "controls": 5,
+      "tables": 0,
+      "charts": 0
+    },
+    {
+      "route": "claims-explorer",
+      "title": "Claim explorer",
+      "headings": [
+        "Claim lines"
+      ],
+      "controls": 35,
+      "tables": 1,
+      "charts": 0
+    },
+    {
+      "route": "claims-validate",
+      "title": "Validate claims",
+      "headings": [
+        "Upload a claims CSV",
+        "Synthetic fixture",
+        "Historical replay"
+      ],
+      "controls": 9,
+      "tables": 0,
+      "charts": 0
+    },
+    {
+      "route": "claims-studio",
+      "title": "Rule Studio",
+      "headings": [
+        "Draft a rule",
+        "Review the draft",
+        "Rule revisions"
+      ],
+      "controls": 4,
+      "tables": 0,
+      "charts": 0
+    },
+    {
+      "route": "claims-registry",
+      "title": "Rule registry",
+      "headings": [
+        "Published quarters",
+        "Compare quarters"
+      ],
+      "controls": 4,
+      "tables": 1,
+      "charts": 0
+    },
+    {
+      "route": "claims-reload",
+      "title": "Snapshot updates",
+      "headings": [
+        "Publish a snapshot",
+        "Publication history"
+      ],
+      "controls": 4,
+      "tables": 1,
+      "charts": 0
+    },
+    {
+      "route": "claims-bench",
+      "title": "Performance evidence",
+      "headings": [
+        "Fixture benchmark",
+        "Fixture accuracy"
+      ],
+      "controls": 1,
+      "tables": 1,
+      "charts": 0
+    },
+    {
+      "route": "claims-sources",
+      "title": "Data sources",
+      "headings": [
+        "Claims datasets",
+        "Workspace data"
+      ],
+      "controls": 4,
+      "tables": 1,
+      "charts": 0
+    },
+    {
+      "route": "policy",
+      "title": "Policy Intelligence",
+      "headings": [
+        "Compare coverage"
+      ],
+      "controls": 5,
+      "tables": 1,
+      "charts": 0
+    },
+    {
+      "route": "risk",
+      "title": "Risk & Anomalies",
+      "headings": [
+        "Case-rate distribution",
+        "Findings"
+      ],
+      "controls": 14,
+      "tables": 2,
+      "charts": 1
+    },
+    {
+      "route": "audit",
+      "title": "Audit & Compliance",
+      "headings": [
+        "Review queue"
+      ],
+      "controls": 17,
+      "tables": 1,
+      "charts": 0
+    }
+  ],
+  "errors": [],
+  "httpFailures": [
+    {
+      "path": "/api/auth/check",
+      "status": 401
+    },
+    {
+      "path": "/api/risk/summary",
+      "status": 503
+    }
+  ],
+  "viewports": [
+    {
+      "route": "home",
+      "width": 1440,
+      "documentWidth": 1440
+    },
+    {
+      "route": "claims-explorer",
+      "width": 1440,
+      "documentWidth": 1425
+    },
+    {
+      "route": "policy",
+      "width": 1440,
+      "documentWidth": 1440
+    },
+    {
+      "route": "risk",
+      "width": 1440,
+      "documentWidth": 1425
+    },
+    {
+      "route": "audit",
+      "width": 1440,
+      "documentWidth": 1425
+    },
+    {
+      "route": "home",
+      "width": 768,
+      "documentWidth": 768
+    },
+    {
+      "route": "claims-explorer",
+      "width": 768,
+      "documentWidth": 753
+    },
+    {
+      "route": "policy",
+      "width": 768,
+      "documentWidth": 768
+    },
+    {
+      "route": "risk",
+      "width": 768,
+      "documentWidth": 753
+    },
+    {
+      "route": "audit",
+      "width": 768,
+      "documentWidth": 753
+    },
+    {
+      "route": "home",
+      "width": 390,
+      "documentWidth": 390
+    },
+    {
+      "route": "claims-overview",
+      "width": 390,
+      "documentWidth": 390
+    },
+    {
+      "route": "claims-explorer",
+      "width": 390,
+      "documentWidth": 390
+    },
+    {
+      "route": "claims-validate",
+      "width": 390,
+      "documentWidth": 390
+    },
+    {
+      "route": "claims-studio",
+      "width": 390,
+      "documentWidth": 390
+    },
+    {
+      "route": "claims-registry",
+      "width": 390,
+      "documentWidth": 390
+    },
+    {
+      "route": "claims-reload",
+      "width": 390,
+      "documentWidth": 390
+    },
+    {
+      "route": "claims-bench",
+      "width": 390,
+      "documentWidth": 390
+    },
+    {
+      "route": "claims-sources",
+      "width": 390,
+      "documentWidth": 390
+    },
+    {
+      "route": "policy",
+      "width": 390,
+      "documentWidth": 390
+    },
+    {
+      "route": "risk",
+      "width": 390,
+      "documentWidth": 390
+    },
+    {
+      "route": "audit",
+      "width": 390,
+      "documentWidth": 390
+    },
+    {
+      "route": "home",
+      "width": 320,
+      "documentWidth": 320
+    },
+    {
+      "route": "claims-overview",
+      "width": 320,
+      "documentWidth": 320
+    },
+    {
+      "route": "claims-explorer",
+      "width": 320,
+      "documentWidth": 320
+    },
+    {
+      "route": "claims-validate",
+      "width": 320,
+      "documentWidth": 320
+    },
+    {
+      "route": "claims-studio",
+      "width": 320,
+      "documentWidth": 320
+    },
+    {
+      "route": "claims-registry",
+      "width": 320,
+      "documentWidth": 320
+    },
+    {
+      "route": "claims-reload",
+      "width": 320,
+      "documentWidth": 320
+    },
+    {
+      "route": "claims-bench",
+      "width": 320,
+      "documentWidth": 320
+    },
+    {
+      "route": "claims-sources",
+      "width": 320,
+      "documentWidth": 320
+    },
+    {
+      "route": "policy",
+      "width": 320,
+      "documentWidth": 320
+    },
+    {
+      "route": "risk",
+      "width": 320,
+      "documentWidth": 320
+    },
+    {
+      "route": "audit",
+      "width": 320,
+      "documentWidth": 320
+    }
+  ],
+  "workflows": [
+    "Overview links to the specific finding and opens its evidence",
+    "Read-only view, invalid access error, operator unlock and workspace isolation",
+    "Fixture validation, historical replay at pinned generation and CSV upload",
+    "Claim search, batch selection, pagination, finding timeline, empty state and both CSV downloads",
+    "Provider selection, offline draft, contextual explanation, deterministic simulation and approval",
+    "Quarter comparison, fixture publication, rollback and historical batch preservation",
+    "Dedicated performance page, measured fixture run and JSON download",
+    "Policy comparison, source and hash, cited offline answer, abstention, versioned upload and library search",
+    "Rate chart and equivalent values, anomaly filters, export, normalized upload and synthetic reset",
+    "Audit pagination, module and status filters, reviewer note, CSV and printable report",
+    "Lock revokes browser token and anonymous export excludes operator review",
+    "Both themes, four locales, persisted preferences and all eight tour steps",
+    "Responsive layout, mobile drawer focus, Escape and keyboard skip link",
+    "API failure feedback and retry recovery"
+  ]
+}

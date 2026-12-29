@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: verinexxa-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: CLAIMGUARD_HOST
+        value: 0.0.0.0
+      - key: CLAIMGUARD_DEMO_MODE
+        value: public
+      - key: CLAIMGUARD_TRUST_PROXY
+        value: "false"
+      - key: CLAIMGUARD_STATE
+        value: /app/runtime
+      - key: CLAIMGUARD_AI_RPM
+        value: "10"
+      - key: CLAIMGUARD_AI_DAILY_CAP
+        value: "200"
+      - key: CLAIMGUARD_MUTATION_RPM
+        value: "30"
+      - key: CLAIMGUARD_AUTH_RPM
+        value: "10"
+      - key: CLAIMGUARD_ADMIN_TOKEN
+        sync: false
+      - key: VERINEXXA_EVALUATOR_PASSWORD_HASH
+        sync: false
+      - key: VERINEXXA_SESSION_SECRET
+        sync: false
+      - key: VERINEXXA_COOKIE_SECURE
+        value: "true"
+      - key: VERINEXXA_SESSION_TTL_SECONDS
+        value: "14400"
+      - key: VERINEXXA_LOGIN_MAX_FAILURES
+        value: "5"
+      - key: VERINEXXA_LOGIN_WINDOW_SECONDS
+        value: "900"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b

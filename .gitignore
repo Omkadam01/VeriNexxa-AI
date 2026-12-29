@@ -1,0 +1,43 @@
+# Python bytecode and caches
+*.py[cod]
+__pycache__/
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+
+# Secrets and local environment overrides
+.env
+.env.*
+!.env.example
+
+# Testing and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Restricted datasets, runtime databases, and archives
+data/
+runtime/
+*.sqlite3*
+*.zip
+
+# Legacy/duplicate presentation kept outside the VeriNexxa repo
+/ClaimGuard-AI-Presentation.pptx
+
+# Temporary files, logs, and editor state
+*.tmp
+*.partial
+*.log
+*.bak
+*.swp
+*.swo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

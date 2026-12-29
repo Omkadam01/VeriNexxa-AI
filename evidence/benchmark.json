@@ -1,0 +1,132 @@
+{
+  "timestamp": "2026-12-23T17:47:33.725443+00:00",
+  "dataset": "Deterministic synthetic fixture workload",
+  "rule_scope": "Synthetic fixture PTP and MUE. CMS corpus performance requires complete licensed input.",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "physical_cores": 4,
+    "logical_cores": 8,
+    "memory_bytes": 8425529344,
+    "python": "3.13.0",
+    "pandas": "2.3.3",
+    "numpy": "2.1.3"
+  },
+  "lines": 1000000,
+  "batch_size": 100000,
+  "engine_only": {
+    "seconds": 12.570068900000479,
+    "csv_writer": null,
+    "engine_seconds": 12.570068900000479,
+    "measured_total_seconds": 40.76106119999895,
+    "input_fixture_setup_seconds": 1.2000018614344299e-06,
+    "input_read_or_generate_seconds": 9.634371900006954,
+    "normalize_seconds": 18.29976010000246,
+    "export_seconds": 0.0,
+    "lines_per_second": 79554.05876891907,
+    "lines": 1000000,
+    "findings": 571591,
+    "findings_by_category": {
+      "MUE": 309091,
+      "PTP": 262500
+    },
+    "baseline_rss_bytes": 90660864,
+    "peak_rss_bytes": 268808192,
+    "process_lifetime_peak_working_set_bytes": 273608704
+  },
+  "end_to_end": {
+    "seconds": 45.237471400003415,
+    "csv_writer": "pyarrow",
+    "engine_seconds": 11.807621700005257,
+    "measured_total_seconds": 45.237471400003415,
+    "input_fixture_setup_seconds": 11.813182499994582,
+    "input_read_or_generate_seconds": 4.771117000003869,
+    "normalize_seconds": 15.30390210000769,
+    "export_seconds": 12.900983999992604,
+    "lines_per_second": 22105.567996002635,
+    "lines": 1000000,
+    "findings": 571591,
+    "findings_by_category": {
+      "MUE": 309091,
+      "PTP": 262500
+    },
+    "baseline_rss_bytes": 194035712,
+    "peak_rss_bytes": 424206336,
+    "process_lifetime_peak_working_set_bytes": 425750528
+  },
+  "concurrent_reload": {
+    "seconds": 22.204003300001204,
+    "lines_per_second": 45036.92358935768,
+    "reload_seconds": 0.8700356999979704,
+    "batches_overlapping_reload": 1,
+    "publication_mode": "Durable registry journal with atomic snapshot publication",
+    "reload_failure_count": 0,
+    "batch_failure_count": 0,
+    "max_interval_between_batch_finishes_seconds": 5.06784019999759,
+    "median_batch_engine_seconds": 1.0055360000042128,
+    "before_generation": 2,
+    "after_generation": 3,
+    "lines_by_generation": {
+      "2": 100000,
+      "3": 900000
+    },
+    "unavailable_quarter_lines_before_publication": 20000,
+    "new_quarter_rule_flags_after_publication": 18000,
+    "dropped_lines": 0,
+    "duplicate_lines": 0,
+    "expected_claims": 200000,
+    "dropped_claims": 0,
+    "duplicate_claims_across_batches": 0,
+    "rule_counts": [
+      {
+        "quarter": "2026Q4",
+        "version": "Fixture 2026Q4",
+        "id": "e78172363d2c763c0874",
+        "profile": "demo",
+        "ptp_rows": 6,
+        "active_ptp_intervals": 5,
+        "mue_rows": 4,
+        "files": [
+          {
+            "filename": "demo.py",
+            "url": "local synthetic fixture"
+          }
+        ]
+      },
+      {
+        "quarter": "2027Q1",
+        "version": "Fixture 2027Q1",
+        "id": "7fab27c7490b28ab8266",
+        "profile": "demo",
+        "ptp_rows": 6,
+        "active_ptp_intervals": 4,
+        "mue_rows": 4,
+        "files": [
+          {
+            "filename": "demo.py",
+            "url": "local synthetic fixture"
+          }
+        ]
+      },
+      {
+        "quarter": "2027Q2",
+        "version": "Fixture 2027Q2",
+        "id": "976d1ae8120cfacb0f74",
+        "profile": "demo",
+        "ptp_rows": 7,
+        "active_ptp_intervals": 5,
+        "mue_rows": 4,
+        "files": [
+          {
+            "filename": "demo.py",
+            "url": "local synthetic fixture"
+          }
+        ]
+      }
+    ],
+    "baseline_rss_bytes": 340901888,
+    "peak_rss_bytes": 483139584,
+    "process_lifetime_peak_working_set_bytes": 487936000
+  }
+}

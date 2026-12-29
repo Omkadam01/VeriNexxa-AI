@@ -1,0 +1,149 @@
+{
+  "phase": "before",
+  "routes": [
+    {
+      "route": "home",
+      "title": "Unified Healthcare Intelligence & Payment Integrity",
+      "headings": [
+        "VeriNexxa Claims",
+        "VeriNexxa Policy",
+        "VeriNexxa Risk",
+        "VeriNexxa Audit",
+        "AI Provider Availability",
+        "Data Verification Status",
+        "Recent Unified Audit Activity"
+      ],
+      "controls": 6,
+      "tables": 0,
+      "charts": 0
+    },
+    {
+      "route": "claims-overview",
+      "title": "VeriNexxa Claims · Executive Overview",
+      "headings": [
+        "Line outcomes",
+        "Correctness evidence",
+        "Findings by category"
+      ],
+      "controls": 1,
+      "tables": 0,
+      "charts": 0
+    },
+    {
+      "route": "claims-explorer",
+      "title": "Claims Explorer",
+      "headings": [
+        "Filters",
+        "Claim lines"
+      ],
+      "controls": 31,
+      "tables": 1,
+      "charts": 0
+    },
+    {
+      "route": "claims-validate",
+      "title": "Real-Time Validation",
+      "headings": [
+        "Run synthetic fixture batch",
+        "Upload synthetic CSV",
+        "Latest result"
+      ],
+      "controls": 4,
+      "tables": 0,
+      "charts": 0
+    },
+    {
+      "route": "claims-studio",
+      "title": "AI Rule Studio",
+      "headings": [
+        "Draft a local policy",
+        "Draft review",
+        "Revisions"
+      ],
+      "controls": 3,
+      "tables": 0,
+      "charts": 0
+    },
+    {
+      "route": "claims-registry",
+      "title": "Rule Version Registry",
+      "headings": [
+        "Published snapshots",
+        "Compare quarter starts"
+      ],
+      "controls": 3,
+      "tables": 0,
+      "charts": 0
+    },
+    {
+      "route": "claims-reload",
+      "title": "Hot Reload Monitoring",
+      "headings": [
+        "Publish or rollback",
+        "Publication log"
+      ],
+      "controls": 3,
+      "tables": 1,
+      "charts": 0
+    },
+    {
+      "route": "claims-bench",
+      "title": "Benchmark Lab",
+      "headings": [
+        "Benchmark scope"
+      ],
+      "controls": 1,
+      "tables": 0,
+      "charts": 0
+    },
+    {
+      "route": "claims-sources",
+      "title": "Data Sources & Methodology",
+      "headings": [
+        "Verification checklist"
+      ],
+      "controls": 0,
+      "tables": 1,
+      "charts": 0
+    },
+    {
+      "route": "policy",
+      "title": "VeriNexxa Policy Intelligence",
+      "headings": [
+        "Policy Intelligence Assistant (Grounded RAG)",
+        "Upload Public Policy Document",
+        "Side-by-Side Policy Comparison",
+        "Policy Document Library"
+      ],
+      "controls": 9,
+      "tables": 2,
+      "charts": 0
+    },
+    {
+      "route": "risk",
+      "title": "VeriNexxa Risk Intelligence",
+      "headings": [
+        "MS-DRG Rate Distribution",
+        "Upload Hospital MRF (CSV/JSON)",
+        "Explainable Anomaly & Data Quality Leads"
+      ],
+      "controls": 4,
+      "tables": 1,
+      "charts": 1
+    },
+    {
+      "route": "audit",
+      "title": "VeriNexxa Unified Audit & Compliance",
+      "headings": [
+        "Unified Review Queue"
+      ],
+      "controls": 151,
+      "tables": 1,
+      "charts": 0
+    }
+  ],
+  "errors": [],
+  "httpFailures": [],
+  "viewports": [],
+  "workflows": []
+}

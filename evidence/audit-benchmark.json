@@ -1,0 +1,132 @@
+{
+  "timestamp": "2026-12-23T18:06:26.649306+00:00",
+  "dataset": "Deterministic synthetic fixture workload",
+  "rule_scope": "Synthetic fixture PTP and MUE. CMS corpus performance requires complete licensed input.",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "physical_cores": 4,
+    "logical_cores": 8,
+    "memory_bytes": 8425529344,
+    "python": "3.12.13",
+    "pandas": "3.0.1",
+    "numpy": "2.3.5"
+  },
+  "lines": 1000000,
+  "batch_size": 100000,
+  "engine_only": {
+    "seconds": 15.087517800013302,
+    "csv_writer": null,
+    "engine_seconds": 15.087517800013302,
+    "measured_total_seconds": 33.85362370000075,
+    "input_fixture_setup_seconds": 5.999972927384079e-07,
+    "input_read_or_generate_seconds": 7.612892699995427,
+    "normalize_seconds": 11.095348099996045,
+    "export_seconds": 0.0,
+    "lines_per_second": 66279.95494388868,
+    "lines": 1000000,
+    "findings": 571591,
+    "findings_by_category": {
+      "MUE": 309091,
+      "PTP": 262500
+    },
+    "baseline_rss_bytes": 90406912,
+    "peak_rss_bytes": 267890688,
+    "process_lifetime_peak_working_set_bytes": 270184448
+  },
+  "end_to_end": {
+    "seconds": 23.40749810000125,
+    "csv_writer": "pyarrow",
+    "engine_seconds": 12.35552999999345,
+    "measured_total_seconds": 23.40749810000125,
+    "input_fixture_setup_seconds": 7.466204299998935,
+    "input_read_or_generate_seconds": 3.1277998999867123,
+    "normalize_seconds": 5.182978800003184,
+    "export_seconds": 2.6898006000119494,
+    "lines_per_second": 42721.35346237395,
+    "lines": 1000000,
+    "findings": 571591,
+    "findings_by_category": {
+      "MUE": 309091,
+      "PTP": 262500
+    },
+    "baseline_rss_bytes": 152731648,
+    "peak_rss_bytes": 264245248,
+    "process_lifetime_peak_working_set_bytes": 270184448
+  },
+  "concurrent_reload": {
+    "seconds": 21.504046199996083,
+    "lines_per_second": 46502.8762819614,
+    "reload_seconds": 1.1205711000002339,
+    "batches_overlapping_reload": 1,
+    "publication_mode": "Durable registry journal with atomic snapshot publication",
+    "reload_failure_count": 0,
+    "batch_failure_count": 0,
+    "max_interval_between_batch_finishes_seconds": 4.072124700003769,
+    "median_batch_engine_seconds": 1.6781651999990572,
+    "before_generation": 2,
+    "after_generation": 3,
+    "lines_by_generation": {
+      "2": 100000,
+      "3": 900000
+    },
+    "unavailable_quarter_lines_before_publication": 20000,
+    "new_quarter_rule_flags_after_publication": 18000,
+    "dropped_lines": 0,
+    "duplicate_lines": 0,
+    "expected_claims": 200000,
+    "dropped_claims": 0,
+    "duplicate_claims_across_batches": 0,
+    "rule_counts": [
+      {
+        "quarter": "2026Q4",
+        "version": "Fixture 2026Q4",
+        "id": "aebc103454036d5e4f08",
+        "profile": "demo",
+        "ptp_rows": 6,
+        "active_ptp_intervals": 5,
+        "mue_rows": 4,
+        "files": [
+          {
+            "filename": "demo.py",
+            "url": "local synthetic fixture"
+          }
+        ]
+      },
+      {
+        "quarter": "2027Q1",
+        "version": "Fixture 2027Q1",
+        "id": "bed3424b445c44aae448",
+        "profile": "demo",
+        "ptp_rows": 6,
+        "active_ptp_intervals": 4,
+        "mue_rows": 4,
+        "files": [
+          {
+            "filename": "demo.py",
+            "url": "local synthetic fixture"
+          }
+        ]
+      },
+      {
+        "quarter": "2027Q2",
+        "version": "Fixture 2027Q2",
+        "id": "d431656229f9095f8c50",
+        "profile": "demo",
+        "ptp_rows": 7,
+        "active_ptp_intervals": 5,
+        "mue_rows": 4,
+        "files": [
+          {
+            "filename": "demo.py",
+            "url": "local synthetic fixture"
+          }
+        ]
+      }
+    ],
+    "baseline_rss_bytes": 204394496,
+    "peak_rss_bytes": 325742592,
+    "process_lifetime_peak_working_set_bytes": 330141696
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "claims_fixture": [
+    {
+      "fixture": "expected_claims.csv",
+      "lines": 51,
+      "eligible_rule_categories": [
+        "CUSTOM",
+        "MUE",
+        "PTP"
+      ],
+      "true_positives": 15,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "by_category": {
+        "CUSTOM": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "MUE": {
+          "true_positives": 7,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PTP": {
+          "true_positives": 8,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "status_mismatches": 0,
+      "all_finding_mismatches_including_diagnostics": 0,
+      "false_positive_details": [],
+      "false_negative_details": []
+    },
+    {
+      "fixture": "expected_claims_extended.csv",
+      "lines": 259,
+      "eligible_rule_categories": [
+        "CUSTOM",
+        "MUE",
+        "PTP"
+      ],
+      "true_positives": 82,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "by_category": {
+        "CUSTOM": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "MUE": {
+          "true_positives": 36,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PTP": {
+          "true_positives": 46,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "status_mismatches": 0,
+      "all_finding_mismatches_including_diagnostics": 0,
+      "false_positive_details": [],
+      "false_negative_details": []
+    }
+  ],
+  "risk_synthetic": {
+    "has_ground_truth": true,
+    "true_positives": 4,
+    "false_positives": 1,
+    "false_negatives": 0,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8889,
+    "scope": "Synthetic injected anomalies only \u2014 not real-world fraud detection accuracy."
+  },
+  "risk_analysis_ms": 44.865,
+  "policy_txt_upload_ms": {
+    "median": 40.1355,
+    "min": 36.299,
+    "max": 43.37
+  },
+  "policy_offline_retrieval_ms": {
+    "median": 1.2665,
+    "min": 0.815,
+    "max": 1.338
+  },
+  "public_policy": {
+    "url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/ncd103c1_part4.pdf",
+    "bytes": 1391142,
+    "sha256": "42e710275d552d121e1e5531b197c5a5da9a8d557b6acaa0e3635c9d3f0a4075",
+    "source_page": 65,
+    "physical_pages": 135,
+    "one_page_ingest_ms": 261.718,
+    "doc_type": "pdf",
+    "extraction_classification": "Conditional",
+    "cited_retrieval": true
+  },
+  "cms_mrf_example": {
+    "url": "https://raw.githubusercontent.com/CMSgov/hospital-price-transparency/master/Machine-readable%20file/archive/examples/CSV/Tall%20Format%20Examples/V2.0.0_Tall_CSV_Format_Example.csv",
+    "bytes": 7288,
+    "sha256": "eb8bf80680f85643a253c0c19a0114326ad420303df5ea3f939f7f22dd4adc14",
+    "parser_result": "native format rejected; normalization required",
+    "scope": "CMS template example"
+  }
+}

@@ -1,0 +1,30 @@
+....................................................                     [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.13-final-0 _______________
+
+Name                         Stmts   Miss  Cover
+------------------------------------------------
+claimguard\__init__.py           0      0   100%
+claimguard\accuracy.py          40     10    75%
+claimguard\ai.py               153     19    88%
+claimguard\ai_check.py          78     47    40%
+claimguard\app.py              499    126    75%
+claimguard\audit.py             89      7    92%
+claimguard\bench.py            152     16    89%
+claimguard\cms_pilot.py         39     12    69%
+claimguard\demo.py              32      1    97%
+claimguard\engine.py           519     25    95%
+claimguard\export.py            64     17    73%
+claimguard\gemini_check.py      41     14    66%
+claimguard\i18n.py               2      0   100%
+claimguard\ingest.py           341     83    76%
+claimguard\model.py             20      2    90%
+claimguard\mue_audit.py        115     11    90%
+claimguard\platform_app.py     382    136    64%
+claimguard\policy.py           285     36    87%
+claimguard\registry.py         228     15    93%
+claimguard\risk.py             176     13    93%
+claimguard\studio.py           154      9    94%
+------------------------------------------------
+TOTAL                         3409    599    82%
+52 passed in 79.32s (0:01:19)

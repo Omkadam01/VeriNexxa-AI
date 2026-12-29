@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>VeriNexxa · Operations workspace</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/verinexxa.css">
+<script defer src="/i18n.js"></script>
+<script defer src="/verinexxa.js"></script>
+</head>
+<body>
+<a href="#main" class="skip" data-label="Skip to content">Skip to content</a>
+<aside class="sidebar" id="sidebar" aria-label="Navigation">
+  <div class="brand-row">
+    <a class="brand" href="#home" aria-label="VeriNexxa">
+      <img src="/brand/verinexxa-mark.svg" alt="" width="36" height="36">
+      <span>Veri<span class="wordmark-accent">Nexxa</span></span>
+    </a>
+    <button class="icon-button drawer-close" type="button" id="nav-close" data-icon="close" aria-label="Close navigation"></button>
+  </div>
+  <nav id="nav" aria-label="VeriNexxa Navigation"></nav>
+  <footer><span class="environment-icon" data-icon="shield" aria-hidden="true"></span><div><strong data-label="Workspace access">Workspace access</strong><small id="profile-label"></small></div></footer>
+</aside>
+<button class="nav-scrim" type="button" tabindex="-1" hidden aria-label="Close navigation"></button>
+<div class="shell" id="shell">
+  <header class="top">
+    <div class="crumb-wrap">
+      <button class="icon-button drawer-open" type="button" id="nav-toggle" data-icon="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation"></button>
+      <span class="crumb-root" data-label="Workspace">Workspace</span><span class="crumb-divider" data-icon="chevron" aria-hidden="true"></span><b id="crumb">Overview</b>
+    </div>
+    <div class="top-controls">
+      <span class="environment" id="top-snapshot"></span>
+      <span id="auth-slot"></span>
+      <details class="preferences" id="preferences">
+        <summary class="icon-button" id="preferences-toggle" data-icon="settings" aria-label="Preferences"></summary>
+        <div class="preferences-panel">
+          <label><span data-label="Language">Language</span><select id="lang-select">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+            <option value="es">Español</option>
+          </select></label>
+          <button type="button" id="theme-toggle" class="secondary">Dark theme</button>
+          <button type="button" id="tour-btn" class="secondary">Guided tour</button>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" aria-busy="true"><div class="loading" role="status" data-label="Loading workspace…">Loading workspace…</div></main>
+</div>
+<section id="tour-overlay" class="tour-card" aria-label="Guided tour" hidden></section>
+<div id="notice" role="status" aria-live="polite"></div>
+<dialog id="access-dialog" aria-labelledby="access-title">
+  <form id="access-form" class="flow">
+    <h2 id="access-title" data-label="Unlock workspace">Unlock workspace</h2>
+    <p class="muted" data-label="Enter the operator access token.">Enter the operator access token.</p>
+    <label><span data-label="Access token">Access token</span><input id="access-token" type="password" required autofocus autocomplete="off" maxlength="512"></label>
+    <p id="access-error" role="alert" hidden></p>
+    <div class="row dialog-actions">
+      <button type="button" class="secondary" id="access-cancel" data-label="Cancel">Cancel</button>
+      <button type="submit" id="access-submit" data-label="Unlock">Unlock</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

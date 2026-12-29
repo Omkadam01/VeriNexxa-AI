@@ -1,0 +1,159 @@
+{
+  "timestamp": "2026-12-23T18:13:59.077549+00:00",
+  "profile": "cms-mue",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "physical_cores": 4,
+    "logical_cores": 8,
+    "memory_bytes": 8425529344,
+    "python": "3.12.13",
+    "pandas": "3.0.1",
+    "numpy": "2.3.5"
+  },
+  "source": {
+    "filename": "DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.zip",
+    "url": "https://downloads.cms.gov/files/DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.zip",
+    "sha256": "4b4038b5f6cd9c524fa3a655a3f467aef01af56c3cae0f08902a35a9945bed97",
+    "bytes": 113217928,
+    "release": "DE-SynPUF v1.0 Sample 1A",
+    "source_claims": 2370667,
+    "lines": 4423377,
+    "missing_code_or_date": 0,
+    "invalid_code": 0,
+    "proxy_provider_lines": 9567,
+    "synthetic_units_gt_one": 221670,
+    "mapped_quarters": {
+      "2026Q4": 2222852,
+      "2027Q1": 2200525
+    },
+    "performing_provider_slots": 13,
+    "output": {
+      "filename": "carrier-full.csv",
+      "url": "local transformation",
+      "sha256": "37dc58a312eb0ac120d94a36948af37145cedf3078e5aac5eb0f0227483fe4f6",
+      "bytes": 674808450
+    },
+    "transformations": [
+      "Expand nonempty HCPCS slots",
+      "Use claim-from date (line date unavailable)",
+      "Map each original quarter cyclically with within-quarter offset and end-date clamp",
+      "Preserve original date and code strings",
+      "Use synthetic provider proxy if missing",
+      "Impute units deterministically",
+      "No modifiers inferred"
+    ]
+  },
+  "rules": [
+    {
+      "quarter": "2026Q4",
+      "version": "CMS 2026Q4 2026-10-01 (MUE only)",
+      "id": "ed84ebe20593504fa038",
+      "profile": "cms-mue",
+      "ptp_rows": 0,
+      "active_ptp_intervals": 0,
+      "mue_rows": 15212,
+      "files": [
+        {
+          "bytes": 407831,
+          "filename": "mue.zip",
+          "index": "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-medically-unlikely-edit-mue-archive",
+          "release": "2026-10-01",
+          "sha256": "4574336755ba4e49b7c8ec07de5b74d3f0b8593e3e6192013631724981180d00",
+          "table": "MUE",
+          "url": "https://www.cms.gov/files/zip/medicare-ncci-2026-q4-practitioner-services-mue-table.zip",
+          "validation": {
+            "by_indicator": {
+              "1": 41,
+              "2": 5493,
+              "3": 9678
+            },
+            "by_member": {
+              "CMS practitioner MUE / MCR_MUE_PractitionerServices_Eff_10-01-2026.csv": 15212
+            },
+            "invalid_rows": 0,
+            "normalized_rows": 15212,
+            "source_rows": 15212
+          }
+        }
+      ]
+    },
+    {
+      "quarter": "2027Q1",
+      "version": "CMS 2027Q1 2027-01-01_R1 (MUE only)",
+      "id": "150d741fd92d6fee33ca",
+      "profile": "cms-mue",
+      "ptp_rows": 0,
+      "active_ptp_intervals": 0,
+      "mue_rows": 15275,
+      "files": [
+        {
+          "bytes": 409866,
+          "filename": "mue.zip",
+          "index": "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-medically-unlikely-edits-mues",
+          "release": "2027-01-01_R1",
+          "sha256": "dae4b7a1c31c9932bfb49f60fffdd8f823f65735b8b92f4561aad5e68476fcc9",
+          "table": "MUE",
+          "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-services-mue-table.zip",
+          "validation": {
+            "by_indicator": {
+              "1": 41,
+              "2": 5533,
+              "3": 9701
+            },
+            "by_member": {
+              "CMS practitioner MUE / MCR_MUE_PractitionerServices_Eff_01-01-2027_R1.csv": 15275
+            },
+            "invalid_rows": 0,
+            "normalized_rows": 15275,
+            "source_rows": 15275
+          }
+        }
+      ]
+    }
+  ],
+  "lines": 4423377,
+  "claims": 2354608,
+  "findings": 494029,
+  "status": {
+    "NO_PUBLIC_MUE_FLAG": 3929348,
+    "REVIEW": 494029
+  },
+  "edits": {
+    "MUE": 494029
+  },
+  "engine_seconds": 13.831399999995483,
+  "ingestion_and_engine_seconds": 47.35644840000168,
+  "baseline_rss_bytes": 41041920,
+  "peak_rss_bytes": 2015637504,
+  "process_lifetime_peak_working_set_bytes": 2018689024,
+  "by_quarter": {
+    "2026Q4": {
+      "NO_PUBLIC_MUE_FLAG": 1973921,
+      "REVIEW": 248931
+    },
+    "2027Q1": {
+      "NO_PUBLIC_MUE_FLAG": 1955427,
+      "REVIEW": 245098
+    }
+  },
+  "mue_findings_by_mai": {
+    "3": 398108,
+    "2": 95921
+  },
+  "source_archive_integrity": {
+    "bytes": 113217928,
+    "sha256": "4b4038b5f6cd9c524fa3a655a3f467aef01af56c3cae0f08902a35a9945bed97",
+    "members": [
+      {
+        "name": "DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.csv",
+        "uncompressed_bytes": 1236512878,
+        "crc32": "de8ab1ad"
+      }
+    ],
+    "zip_crc_verified": true,
+    "acquisition_url": "https://downloads.cms.gov/files/DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.zip"
+  },
+  "scope": "Complete Carrier Sample 1A processed locally with both public practitioner MUE releases"
+}

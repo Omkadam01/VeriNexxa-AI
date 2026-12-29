@@ -1,0 +1,213 @@
+{
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "physical_cores": 4,
+    "logical_cores": 8,
+    "memory_bytes": 8425529344,
+    "python": "3.12.13",
+    "pandas": "3.0.1",
+    "numpy": "2.3.5",
+    "pyarrow": "27.0.0"
+  },
+  "scope": "1M fixture lines, complete results and findings CSV, exclude pre-generating inputs",
+  "trials": [
+    {
+      "seconds": 23.40749810000125,
+      "csv_writer": "pyarrow",
+      "engine_seconds": 12.35552999999345,
+      "measured_total_seconds": 23.40749810000125,
+      "input_fixture_setup_seconds": 7.466204299998935,
+      "input_read_or_generate_seconds": 3.1277998999867123,
+      "normalize_seconds": 5.182978800003184,
+      "export_seconds": 2.6898006000119494,
+      "lines_per_second": 42721.35346237395,
+      "lines": 1000000,
+      "findings": 571591,
+      "findings_by_category": {
+        "MUE": 309091,
+        "PTP": 262500
+      },
+      "baseline_rss_bytes": 152731648,
+      "peak_rss_bytes": 264245248,
+      "process_lifetime_peak_working_set_bytes": 270184448
+    },
+    {
+      "seconds": 9.846447600000829,
+      "csv_writer": "pyarrow",
+      "engine_seconds": 5.301788499993563,
+      "measured_total_seconds": 9.846447600000829,
+      "input_fixture_setup_seconds": 3.843250400001125,
+      "input_read_or_generate_seconds": 1.2700450000047567,
+      "normalize_seconds": 2.273664000000281,
+      "export_seconds": 0.9779301999951713,
+      "lines_per_second": 101559.47003667758,
+      "lines": 1000000,
+      "findings": 571591,
+      "findings_by_category": {
+        "MUE": 309091,
+        "PTP": 262500
+      },
+      "baseline_rss_bytes": 111349760,
+      "peak_rss_bytes": 279552000,
+      "process_lifetime_peak_working_set_bytes": 279552000
+    },
+    {
+      "seconds": 10.304183200001717,
+      "csv_writer": "pyarrow",
+      "engine_seconds": 5.330145600004471,
+      "measured_total_seconds": 10.304183200001717,
+      "input_fixture_setup_seconds": 3.2895701000015833,
+      "input_read_or_generate_seconds": 1.3003328000049805,
+      "normalize_seconds": 2.3298296999928425,
+      "export_seconds": 1.3224142999970354,
+      "lines_per_second": 97047.96397640072,
+      "lines": 1000000,
+      "findings": 571591,
+      "findings_by_category": {
+        "MUE": 309091,
+        "PTP": 262500
+      },
+      "baseline_rss_bytes": 161841152,
+      "peak_rss_bytes": 272089088,
+      "process_lifetime_peak_working_set_bytes": 279552000
+    }
+  ],
+  "end_to_end_seconds": {
+    "min": 9.846447600000829,
+    "median": 10.304183200001717,
+    "max": 23.40749810000125
+  },
+  "peak_rss_bytes": {
+    "min": 264245248,
+    "median": 272089088,
+    "max": 279552000
+  },
+  "export_comparison": {
+    "lines": 100000,
+    "findings": 57160,
+    "writers": {
+      "pandas": {
+        "seconds": {
+          "min": 2.079957599999034,
+          "median": 2.771339799997804,
+          "max": 2.8308139000000665
+        },
+        "trials": [
+          {
+            "seconds": 2.079957599999034,
+            "bytes": 22475001,
+            "baseline_rss_bytes": 195063808,
+            "peak_rss_bytes": 196198400,
+            "process_lifetime_peak_working_set_bytes": 279552000
+          },
+          {
+            "seconds": 2.8308139000000665,
+            "bytes": 22475001,
+            "baseline_rss_bytes": 196182016,
+            "peak_rss_bytes": 196206592,
+            "process_lifetime_peak_working_set_bytes": 279552000
+          },
+          {
+            "seconds": 2.771339799997804,
+            "bytes": 22475001,
+            "baseline_rss_bytes": 196186112,
+            "peak_rss_bytes": 196206592,
+            "process_lifetime_peak_working_set_bytes": 279552000
+          }
+        ]
+      },
+      "buffered": {
+        "seconds": {
+          "min": 0.9557906999980332,
+          "median": 1.2618097000013222,
+          "max": 1.68266429999494
+        },
+        "trials": [
+          {
+            "seconds": 1.68266429999494,
+            "bytes": 22475001,
+            "baseline_rss_bytes": 195866624,
+            "peak_rss_bytes": 212246528,
+            "process_lifetime_peak_working_set_bytes": 279552000
+          },
+          {
+            "seconds": 1.2618097000013222,
+            "bytes": 22475001,
+            "baseline_rss_bytes": 182624256,
+            "peak_rss_bytes": 211083264,
+            "process_lifetime_peak_working_set_bytes": 279552000
+          },
+          {
+            "seconds": 0.9557906999980332,
+            "bytes": 22475001,
+            "baseline_rss_bytes": 183197696,
+            "peak_rss_bytes": 215740416,
+            "process_lifetime_peak_working_set_bytes": 279552000
+          }
+        ]
+      },
+      "pyarrow": {
+        "seconds": {
+          "min": 0.09514910000143573,
+          "median": 0.09912500000064028,
+          "max": 0.1179243000005954
+        },
+        "trials": [
+          {
+            "seconds": 0.09514910000143573,
+            "bytes": 25804069,
+            "baseline_rss_bytes": 184303616,
+            "peak_rss_bytes": 194785280,
+            "process_lifetime_peak_working_set_bytes": 279552000
+          },
+          {
+            "seconds": 0.09912500000064028,
+            "bytes": 25804069,
+            "baseline_rss_bytes": 192446464,
+            "peak_rss_bytes": 194691072,
+            "process_lifetime_peak_working_set_bytes": 279552000
+          },
+          {
+            "seconds": 0.1179243000005954,
+            "bytes": 25804069,
+            "baseline_rss_bytes": 194670592,
+            "peak_rss_bytes": 194748416,
+            "process_lifetime_peak_working_set_bytes": 279552000
+          }
+        ]
+      },
+      "parquet": {
+        "seconds": {
+          "min": 0.22784849999879953,
+          "median": 0.29744310000387486,
+          "max": 1.0135712000046624
+        },
+        "trials": [
+          {
+            "seconds": 1.0135712000046624,
+            "bytes": 2614852,
+            "baseline_rss_bytes": 194727936,
+            "peak_rss_bytes": 202420224,
+            "process_lifetime_peak_working_set_bytes": 279552000
+          },
+          {
+            "seconds": 0.29744310000387486,
+            "bytes": 2614852,
+            "baseline_rss_bytes": 195858432,
+            "peak_rss_bytes": 206311424,
+            "process_lifetime_peak_working_set_bytes": 279552000
+          },
+          {
+            "seconds": 0.22784849999879953,
+            "bytes": 2614852,
+            "baseline_rss_bytes": 206290944,
+            "peak_rss_bytes": 218468352,
+            "process_lifetime_peak_working_set_bytes": 279552000
+          }
+        ]
+      }
+    }
+  }
+}

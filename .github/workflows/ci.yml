@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Test, Lint, Security & Startup Check
+    runs-on: ubuntu-latest
+
+    env:
+      # Run strictly offline without requiring private API keys
+      GEMINI_API_KEY: ""
+      GROQ_API_KEY: ""
+      CLAIMGUARD_ADMIN_TOKEN: ""
+      CLAIMGUARD_HOST: 127.0.0.1
+      PORT: "8779"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install ruff bandit
+
+      - name: Bytecode syntax check
+        run: python -m compileall -q claimguard tests
+
+      - name: Lint critical errors (ruff)
+        run: ruff check --select E9,F63,F7,F82 claimguard tests
+
+      - name: Static security scan (bandit)
+        run: bandit -r claimguard -ll -s B101,B104,B310
+
+      - name: Check for forbidden tracked files
+        run: |
+          ! git ls-files | grep -E '(^\.env$|^data/|^runtime/|\.sqlite3|\.zip$)' || {
+            echo "Forbidden sensitive or runtime file tracked in git!"
+            exit 1
+          }
+
+      - name: Run automated tests with coverage (offline mode)
+        env:
+          CLAIMGUARD_DEMO_MODE: local
+        run: |
+          python -m pytest -q --cov=claimguard --cov-report=term-missing --cov-report=xml:coverage.xml
+
+      - name: Upload coverage report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml
+          if-no-files-found: error
+
+      - name: Validate offline platform startup and health endpoint
+        env:
+          CLAIMGUARD_DEMO_MODE: public
+        run: |
+          python -m claimguard.platform_app --profile demo --mode public --host 127.0.0.1 --port 8779 --state /tmp/verinexxa-ci-state &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          python -c "
+          import json, time, urllib.request
+          for _ in range(30):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8779/healthz', timeout=2) as r:
+                      health = json.loads(r.read().decode())
+                      assert r.status == 200 and health['status'] == 'ok', health
+                      print('HEALTH:', health)
+                  with urllib.request.urlopen('http://127.0.0.1:8779/api/platform/overview', timeout=5) as r:
+                      ov = json.loads(r.read().decode())
+                      assert r.status == 200 and ov['brand']['name'] == 'VeriNexxa'
+                      print('OVERVIEW OK: mode=' + ov['mode'] + ', modules=' + str(health['modules']))
+                  break
+              except Exception:
+                  time.sleep(0.5)
+          else:
+              raise SystemExit('Server failed to start within 15s')
+          "

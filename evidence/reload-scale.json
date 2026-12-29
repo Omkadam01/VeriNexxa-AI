@@ -1,0 +1,19 @@
+{
+  "synthetic_100k_ptp": {
+    "rules_per_quarter": 100000,
+    "create_and_index_q4_seconds": 0.8576,
+    "save_both_bundles_seconds": 3.0,
+    "load_validate_publish_q4_seconds": 3.2761,
+    "load_validate_publish_q1_seconds": 2.5261,
+    "evaluate_10k_lines_seconds": 0.1238,
+    "evaluate_10k_findings": 1091
+  },
+  "official_cms_mue_reload": {
+    "q4_rows": 15212,
+    "q1_rows": 15275,
+    "prepare_q4_seconds": 0.6212,
+    "prepare_q1_seconds": 0.5282,
+    "load_validate_publish_q4_seconds": 0.5378,
+    "load_validate_publish_q1_seconds": 0.4937
+  }
+}

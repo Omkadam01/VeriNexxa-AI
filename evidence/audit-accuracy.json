@@ -1,0 +1,114 @@
+{
+  "fixture_lines": 310,
+  "by_category": {
+    "PTP": {
+      "true_positives": 54,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "MUE": {
+      "true_positives": 43,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "status_mismatches": 0,
+  "suites": [
+    {
+      "fixture": "expected_claims.csv",
+      "lines": 51,
+      "eligible_rule_categories": [
+        "CUSTOM",
+        "MUE",
+        "PTP"
+      ],
+      "true_positives": 15,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "by_category": {
+        "CUSTOM": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "MUE": {
+          "true_positives": 7,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PTP": {
+          "true_positives": 8,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "status_mismatches": 0,
+      "all_finding_mismatches_including_diagnostics": 0,
+      "false_positive_details": [],
+      "false_negative_details": []
+    },
+    {
+      "fixture": "expected_claims_extended.csv",
+      "lines": 259,
+      "eligible_rule_categories": [
+        "CUSTOM",
+        "MUE",
+        "PTP"
+      ],
+      "true_positives": 82,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "by_category": {
+        "CUSTOM": {
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "MUE": {
+          "true_positives": 36,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PTP": {
+          "true_positives": 46,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "status_mismatches": 0,
+      "all_finding_mismatches_including_diagnostics": 0,
+      "false_positive_details": [],
+      "false_negative_details": []
+    }
+  ]
+}

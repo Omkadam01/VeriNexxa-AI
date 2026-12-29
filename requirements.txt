@@ -1,0 +1,9 @@
+pandas>=2.2,<4
+numpy>=1.26,<3
+pydantic>=2.10,<3
+openpyxl>=3.1,<4
+pypdf>=5,<8
+psutil>=6,<8
+pytest>=8,<10
+pytest-cov>=5,<8
+# Optional fast CSV and Parquet export: pip install -r requirements-parquet.txt

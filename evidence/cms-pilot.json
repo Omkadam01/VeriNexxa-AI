@@ -1,0 +1,120 @@
+{
+  "timestamp": "2026-12-23T15:35:08.161252+00:00",
+  "profile": "cms-mue",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "physical_cores": 4,
+    "logical_cores": 8,
+    "memory_bytes": 8425529344,
+    "python": "3.12.13",
+    "pandas": "3.0.1",
+    "numpy": "2.3.5"
+  },
+  "source": {
+    "filename": "DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.zip",
+    "url": "https://downloads.cms.gov/files/DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.zip",
+    "release": "DE-SynPUF v1.0 Sample 1A",
+    "bytes": 8388608,
+    "sha256": "f1661b442bf503f1d86667084028738f44950739442cfb92eb611237321b6064",
+    "archive_status": "Contiguous public download prefix; ZIP CRC not verified",
+    "source_claims": 12000,
+    "lines": 22706,
+    "missing_code_or_date": 0,
+    "invalid_code": 0,
+    "proxy_provider_lines": 47,
+    "synthetic_units_gt_one": 1164,
+    "mapped_quarters": {
+      "2026Q4": 11429,
+      "2027Q1": 11277
+    },
+    "performing_provider_slots": 13,
+    "output": {
+      "filename": "carrier-pilot.csv",
+      "url": "local transformation",
+      "sha256": "93ab288db04b4b81448fde03c4a1cbb5ef7e662d83482842e4cec9773e5f9427",
+      "bytes": 3408112
+    },
+    "transformations": [
+      "Expand nonempty HCPCS slots",
+      "Use claim-from date (line date unavailable)",
+      "Map each original quarter cyclically with within-quarter offset and end-date clamp",
+      "Preserve original date and code strings",
+      "Use synthetic provider proxy if missing",
+      "Impute units deterministically",
+      "No modifiers inferred"
+    ]
+  },
+  "rules": [
+    {
+      "quarter": "2026Q4",
+      "version": "CMS 2026Q4 2026-10-01 (MUE only)",
+      "id": "1e64cbb4c689adc6f7db",
+      "profile": "cms-mue",
+      "ptp_rows": 0,
+      "active_ptp_intervals": 0,
+      "mue_rows": 15212,
+      "files": [
+        {
+          "bytes": 407831,
+          "filename": "mue.zip",
+          "index": "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-medically-unlikely-edit-mue-archive",
+          "release": "2026-10-01",
+          "sha256": "4574336755ba4e49b7c8ec07de5b74d3f0b8593e3e6192013631724981180d00",
+          "table": "MUE",
+          "url": "https://www.cms.gov/files/zip/medicare-ncci-2026-q4-practitioner-services-mue-table.zip"
+        }
+      ]
+    },
+    {
+      "quarter": "2027Q1",
+      "version": "CMS 2027Q1 2027-01-01_R1 (MUE only)",
+      "id": "7c51e91b6abf53efb6c2",
+      "profile": "cms-mue",
+      "ptp_rows": 0,
+      "active_ptp_intervals": 0,
+      "mue_rows": 15275,
+      "files": [
+        {
+          "bytes": 409866,
+          "filename": "mue.zip",
+          "index": "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-medically-unlikely-edits-mues",
+          "release": "2027-01-01_R1",
+          "sha256": "dae4b7a1c31c9932bfb49f60fffdd8f823f65735b8b92f4561aad5e68476fcc9",
+          "table": "MUE",
+          "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-services-mue-table.zip"
+        }
+      ]
+    }
+  ],
+  "lines": 22706,
+  "claims": 11930,
+  "findings": 2603,
+  "status": {
+    "NO_PUBLIC_MUE_FLAG": 20103,
+    "REVIEW": 2603
+  },
+  "edits": {
+    "MUE": 2603
+  },
+  "engine_seconds": 0.2762559000038891,
+  "ingestion_and_engine_seconds": 1.4644641000049887,
+  "baseline_rss_bytes": 77705216,
+  "peak_rss_bytes": 93175808,
+  "process_lifetime_peak_working_set_bytes": 93184000,
+  "by_quarter": {
+    "2026Q4": {
+      "NO_PUBLIC_MUE_FLAG": 10087,
+      "REVIEW": 1342
+    },
+    "2027Q1": {
+      "NO_PUBLIC_MUE_FLAG": 10016,
+      "REVIEW": 1261
+    }
+  },
+  "mue_findings_by_mai": {
+    "3": 2116,
+    "2": 487
+  }
+}

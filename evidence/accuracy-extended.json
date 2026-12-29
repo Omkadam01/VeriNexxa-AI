@@ -1,0 +1,19 @@
+{
+  "fixture": "expected_claims_extended.csv",
+  "lines": 259,
+  "eligible_rule_categories": [
+    "CUSTOM",
+    "MUE",
+    "PTP"
+  ],
+  "true_positives": 82,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "status_mismatches": 0,
+  "all_finding_mismatches_including_diagnostics": 0,
+  "false_positive_details": [],
+  "false_negative_details": []
+}

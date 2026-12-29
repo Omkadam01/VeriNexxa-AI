@@ -1,0 +1,28 @@
+{
+  "light": {
+    "body on canvas": 14.02,
+    "body on surface": 15.09,
+    "secondary text": 6.21,
+    "secondary text on alternating row": 5.87,
+    "primary action": 7.06,
+    "navigation": 10.51,
+    "active navigation": 7.25,
+    "success state": 6.57,
+    "warning state": 5.86,
+    "error state": 6.62,
+    "information state": 6.73
+  },
+  "dark": {
+    "body on canvas": 15.17,
+    "body on surface": 13.56,
+    "secondary text": 8.22,
+    "secondary text on alternating row": 7.59,
+    "primary action": 8.59,
+    "navigation": 11.7,
+    "active navigation": 7.35,
+    "success state": 7.5,
+    "warning state": 7.94,
+    "error state": 7.83,
+    "information state": 8.05
+  }
+}

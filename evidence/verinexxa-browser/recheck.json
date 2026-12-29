@@ -1,0 +1,248 @@
+{
+  "server_startup_ms": 5447,
+  "browser_heading_ms": 644,
+  "checks": [
+    "language:hi",
+    "language:mr",
+    "language:es",
+    "language:en",
+    "8 tour steps, previous, close",
+    "page:claims-validate",
+    "anonymous controls disabled",
+    "admin unlock and independent synthetic view",
+    "page:claims-overview",
+    "page:claims-explorer",
+    "claim search, explanation timeline and findings CSV",
+    "page:claims-validate",
+    "fixture validation and historical replay",
+    "synthetic claims upload",
+    "page:claims-studio",
+    "offline draft, explain, simulate and approve",
+    "page:claims-registry",
+    "snapshot comparison",
+    "page:claims-reload",
+    "publish and rollback",
+    "page:claims-bench",
+    "page:claims-sources",
+    "page:policy",
+    "policy upload, comparison, cited answer and abstention",
+    "page:risk",
+    "risk upload, normalization, chart and reset",
+    "page:audit",
+    "audit filter, status, comment, CSV and printable report window",
+    "sign-out removes operator state",
+    "page:home",
+    "page:claims-explorer",
+    "page:policy",
+    "page:risk",
+    "page:audit",
+    "page:home",
+    "page:claims-explorer",
+    "page:policy",
+    "page:risk",
+    "page:audit",
+    "page:home",
+    "page:claims-explorer",
+    "page:policy",
+    "page:risk",
+    "page:audit"
+  ],
+  "viewport_overflow": [
+    {
+      "label": "desktop",
+      "key": "home",
+      "width": 1425,
+      "expected": 1440
+    },
+    {
+      "label": "desktop",
+      "key": "claims-explorer",
+      "width": 1425,
+      "expected": 1440
+    },
+    {
+      "label": "desktop",
+      "key": "policy",
+      "width": 1425,
+      "expected": 1440
+    },
+    {
+      "label": "desktop",
+      "key": "risk",
+      "width": 1425,
+      "expected": 1440
+    },
+    {
+      "label": "desktop",
+      "key": "audit",
+      "width": 1440,
+      "expected": 1440
+    },
+    {
+      "label": "tablet",
+      "key": "home",
+      "width": 805,
+      "expected": 820
+    },
+    {
+      "label": "tablet",
+      "key": "claims-explorer",
+      "width": 805,
+      "expected": 820
+    },
+    {
+      "label": "tablet",
+      "key": "policy",
+      "width": 805,
+      "expected": 820
+    },
+    {
+      "label": "tablet",
+      "key": "risk",
+      "width": 805,
+      "expected": 820
+    },
+    {
+      "label": "tablet",
+      "key": "audit",
+      "width": 820,
+      "expected": 820
+    },
+    {
+      "label": "mobile",
+      "key": "home",
+      "width": 390,
+      "expected": 390
+    },
+    {
+      "label": "mobile",
+      "key": "claims-explorer",
+      "width": 390,
+      "expected": 390
+    },
+    {
+      "label": "mobile",
+      "key": "policy",
+      "width": 390,
+      "expected": 390
+    },
+    {
+      "label": "mobile",
+      "key": "risk",
+      "width": 390,
+      "expected": 390
+    },
+    {
+      "label": "mobile",
+      "key": "audit",
+      "width": 390,
+      "expected": 390
+    }
+  ],
+  "navigation": {
+    "response_ms": 13.400000005960464,
+    "dom_content_loaded_ms": 237.09999999403954,
+    "load_ms": 391.20000000298023
+  },
+  "server_rss_active_bytes": 89616384,
+  "concurrent_measured": [
+    {
+      "route": "/api/platform/overview",
+      "ms": 474
+    },
+    {
+      "route": "/api/state",
+      "ms": 145
+    },
+    {
+      "route": "/api/policy/compare?service=Sleep+Study",
+      "ms": 64
+    },
+    {
+      "route": "/api/risk/summary",
+      "ms": 68
+    },
+    {
+      "route": "/api/audit/report",
+      "ms": 233
+    },
+    {
+      "route": "/api/audit/queue",
+      "ms": 347
+    },
+    {
+      "route": "/api/platform/overview",
+      "ms": 505
+    },
+    {
+      "route": "/api/state",
+      "ms": 178
+    },
+    {
+      "route": "/api/policy/compare?service=Sleep+Study",
+      "ms": 68
+    },
+    {
+      "route": "/api/risk/summary",
+      "ms": 72
+    },
+    {
+      "route": "/api/audit/report",
+      "ms": 352
+    },
+    {
+      "route": "/api/audit/queue",
+      "ms": 428
+    },
+    {
+      "route": "/api/platform/overview",
+      "ms": 517
+    },
+    {
+      "route": "/api/state",
+      "ms": 267
+    },
+    {
+      "route": "/api/policy/compare?service=Sleep+Study",
+      "ms": 81
+    },
+    {
+      "route": "/api/risk/summary",
+      "ms": 73
+    },
+    {
+      "route": "/api/audit/report",
+      "ms": 332
+    },
+    {
+      "route": "/api/audit/queue",
+      "ms": 426
+    },
+    {
+      "route": "/api/platform/overview",
+      "ms": 485
+    },
+    {
+      "route": "/api/state",
+      "ms": 341
+    },
+    {
+      "route": "/api/policy/compare?service=Sleep+Study",
+      "ms": 81
+    },
+    {
+      "route": "/api/risk/summary",
+      "ms": 75
+    },
+    {
+      "route": "/api/audit/report",
+      "ms": 348
+    },
+    {
+      "route": "/api/audit/queue",
+      "ms": 342
+    }
+  ],
+  "server_rss_after_concurrent_bytes": 90722304,
+  "javascript_errors": []
+}

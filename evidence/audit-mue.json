@@ -1,0 +1,134 @@
+{
+  "scope": "Two official practitioner MUE releases with source-derived synthetic cases",
+  "case_lines": 72,
+  "by_mai": {
+    "1": {
+      "true_positives": 4,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "2": {
+      "true_positives": 12,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "3": {
+      "true_positives": 12,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "source_rows": [
+    {
+      "quarter": "2026Q4",
+      "version": "CMS 2026Q4 2026-10-01 (MUE only)",
+      "id": "ed84ebe20593504fa038",
+      "profile": "cms-mue",
+      "ptp_rows": 0,
+      "active_ptp_intervals": 0,
+      "mue_rows": 15212,
+      "files": [
+        {
+          "bytes": 407831,
+          "filename": "mue.zip",
+          "index": "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-medically-unlikely-edit-mue-archive",
+          "release": "2026-10-01",
+          "sha256": "4574336755ba4e49b7c8ec07de5b74d3f0b8593e3e6192013631724981180d00",
+          "table": "MUE",
+          "url": "https://www.cms.gov/files/zip/medicare-ncci-2026-q4-practitioner-services-mue-table.zip",
+          "validation": {
+            "by_indicator": {
+              "1": 41,
+              "2": 5493,
+              "3": 9678
+            },
+            "by_member": {
+              "CMS practitioner MUE / MCR_MUE_PractitionerServices_Eff_10-01-2026.csv": 15212
+            },
+            "invalid_rows": 0,
+            "normalized_rows": 15212,
+            "source_rows": 15212
+          }
+        }
+      ]
+    },
+    {
+      "quarter": "2027Q1",
+      "version": "CMS 2027Q1 2027-01-01_R1 (MUE only)",
+      "id": "150d741fd92d6fee33ca",
+      "profile": "cms-mue",
+      "ptp_rows": 0,
+      "active_ptp_intervals": 0,
+      "mue_rows": 15275,
+      "files": [
+        {
+          "bytes": 409866,
+          "filename": "mue.zip",
+          "index": "https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-medically-unlikely-edits-mues",
+          "release": "2027-01-01_R1",
+          "sha256": "dae4b7a1c31c9932bfb49f60fffdd8f823f65735b8b92f4561aad5e68476fcc9",
+          "table": "MUE",
+          "url": "https://www.cms.gov/files/zip/medicare-ncci-q1-2027-practitioner-services-mue-table.zip",
+          "validation": {
+            "by_indicator": {
+              "1": 41,
+              "2": 5533,
+              "3": 9701
+            },
+            "by_member": {
+              "CMS practitioner MUE / MCR_MUE_PractitionerServices_Eff_01-01-2027_R1.csv": 15275
+            },
+            "invalid_rows": 0,
+            "normalized_rows": 15275,
+            "source_rows": 15275
+          }
+        }
+      ]
+    }
+  ],
+  "prepare_seconds": {
+    "2026Q4": 0.3236916999958339,
+    "2027Q1": 0.27513180000096327
+  },
+  "bundle_load_and_validate_seconds": {
+    "2026Q4": 0.10836159999598749,
+    "2027Q1": 0.06416649999300716
+  },
+  "durable_publish_seconds": {
+    "2026Q4": 0.19738350000261562,
+    "2027Q1": 0.6420612000001711
+  },
+  "publication_overlapped_old_batch": true,
+  "old_batch_engine_seconds": 0.4047655000031227,
+  "lines_per_batch": 72000,
+  "registry_generations": [
+    1,
+    2,
+    3
+  ],
+  "old_batch_unavailable_quarter_lines": 36000,
+  "new_batch_unavailable_quarter_lines": 0,
+  "identity_reconciliation": {
+    "before": {
+      "dropped_lines": 0,
+      "duplicate_lines": 0,
+      "unexpected_lines": 0
+    },
+    "after": {
+      "dropped_lines": 0,
+      "duplicate_lines": 0,
+      "unexpected_lines": 0
+    }
+  },
+  "invalid_update_preserved_generation": true,
+  "rollback_and_pinned_replay_agree": true
+}

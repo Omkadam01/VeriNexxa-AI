@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>VeriNexxa AI · Authorized Access</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/verinexxa.css">
+<script defer src="/i18n.js"></script>
+<script defer src="/login.js"></script>
+</head>
+<body class="auth-body">
+  <div class="auth-topbar">
+    <div class="auth-top-brand">
+      <img src="/brand/verinexxa-mark.svg" alt="" width="32" height="32">
+      <span>Veri<span class="wordmark-accent-dark">Nexxa</span> <span class="auth-ai-pill">AI</span></span>
+    </div>
+    <div class="auth-top-controls">
+      <label class="sr-only" for="login-lang" data-auth-label="lang">Language</label>
+      <select id="login-lang" class="auth-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="mr">मराठी</option>
+        <option value="es">Español</option>
+      </select>
+      <button type="button" id="login-theme" class="secondary small-btn" aria-label="Toggle theme">Dark</button>
+    </div>
+  </div>
+
+  <main class="auth-layout" id="auth-main">
+    <section class="auth-brand-panel" aria-label="VeriNexxa AI Platform">
+      <div class="auth-brand-inner">
+        <div class="auth-logo-lockup">
+          <img src="/brand/verinexxa-mark.svg" alt="VeriNexxa AI logo" width="44" height="44">
+          <div>
+            <div class="auth-wordmark">VeriNexxa AI</div>
+            <div class="auth-tagline" data-auth-label="subtitle">Healthcare Payment Integrity Platform</div>
+          </div>
+        </div>
+        <h1 class="auth-hero" data-auth-label="hero">Turning Complex Healthcare Data into Trusted Decisions.</h1>
+        <p class="auth-desc" data-auth-label="desc">
+          Deterministic quarter-aware claims adjudication, policy intelligence, MS-DRG anomaly detection, and auditable human-in-the-loop governance.
+        </p>
+        <ul class="auth-features">
+          <li>
+            <span class="auth-dot" aria-hidden="true"></span>
+            <span data-auth-label="f1">Read-only synthetic evaluation workspace protected by server-side sessions</span>
+          </li>
+          <li>
+            <span class="auth-dot" aria-hidden="true"></span>
+            <span data-auth-label="f2">Administrator-gated rule updates, uploads, and live AI provider calls</span>
+          </li>
+          <li>
+            <span class="auth-dot" aria-hidden="true"></span>
+            <span data-auth-label="f3">Zero PHI stored — synthetic demonstration data only</span>
+          </li>
+        </ul>
+        <div class="auth-foot-note">
+          <span data-auth-label="team">Team Innovexxa · Enterprise Healthcare Intelligence MVP</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-card-wrap" aria-labelledby="login-title">
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <div class="auth-shield-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7.5 3.3v5c0 4.7-3.2 7.8-7.5 9.7-4.3-1.9-7.5-5-7.5-9.7v-5z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <h2 id="login-title" data-auth-label="card_title">Authorized Evaluation Access</h2>
+          <p class="muted" data-auth-label="card_sub">Enter your evaluator password or administrator token to open VeriNexxa AI.</p>
+        </div>
+
+        <div id="login-expired" class="callout auth-alert" role="status" hidden data-auth-label="expired">
+          Your previous session has expired. Please sign in again.
+        </div>
+        <div id="login-error" class="callout error auth-alert" role="alert" hidden></div>
+
+        <form id="login-form" class="auth-form" autocomplete="off" novalidate>
+          <div class="auth-field">
+            <label for="login-password" data-auth-label="pw_label">Access password</label>
+            <div class="auth-pw-wrap">
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                required
+                autofocus
+                maxlength="512"
+                autocomplete="current-password"
+                placeholder="Enter evaluator password"
+              >
+              <button
+                type="button"
+                id="toggle-pw"
+                class="auth-pw-toggle"
+                aria-label="Show password"
+                aria-pressed="false"
+              >Show</button>
+            </div>
+          </div>
+
+          <button type="submit" id="login-submit" class="auth-submit-btn">
+            <span id="login-submit-text" data-auth-label="submit">Secure Access</span>
+          </button>
+        </form>
+
+        <div class="auth-meta">
+          <div class="auth-meta-item">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            </svg>
+            <span data-auth-label="security_note">HttpOnly signed session · CSRF &amp; brute-force protected</span>
+          </div>
+          <p class="auth-meta-sub" data-auth-label="no_signup">No public registration. Request access from the evaluation coordinator.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

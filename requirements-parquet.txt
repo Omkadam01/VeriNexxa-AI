@@ -1,0 +1,2 @@
+﻿# Optional accelerator for benchmark CSV output and Parquet exports.
+pyarrow>=18.1,<28

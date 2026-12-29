@@ -1,0 +1,13 @@
+# VeriNexxa AI — Pinned dependency lockfile (verified on Windows Python 3.13.0)
+# Core runtime & test dependencies matching requirements.txt:
+pandas==2.3.3
+numpy==2.1.3
+pydantic==2.13.4
+openpyxl==3.1.5
+pypdf==6.13.3
+psutil==6.1.0
+pytest==9.2.0
+pytest-cov==7.1.0
+
+# Optional high-throughput CSV/Parquet export (requirements-parquet.txt):
+# pyarrow==18.1.0

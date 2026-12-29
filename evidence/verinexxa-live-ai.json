@@ -1,0 +1,52 @@
+{
+  "groq": {
+    "provider": "groq",
+    "configured": true,
+    "model": "openai/gpt-oss-20b",
+    "status": "verified",
+    "structured_draft": true,
+    "policy_explanation": true
+  },
+  "gemini_attempts": [
+    {
+      "provider": "gemini",
+      "configured": true,
+      "model": "gemini-3.8-flash",
+      "status": "failed",
+      "error": "offline (Gemini HTTP 503)",
+      "elapsed_seconds": 2.32
+    },
+    {
+      "provider": "gemini",
+      "configured": true,
+      "model": "gemini-3.8-flash",
+      "status": "failed",
+      "error": "offline (Gemini timeout)",
+      "elapsed_seconds": 20.94
+    }
+  ],
+  "live_multilingual": [
+    {
+      "locale": "hi",
+      "origin": "Groq openai/gpt-oss-20b",
+      "semantic_match": true
+    },
+    {
+      "locale": "mr",
+      "semantic_match": false
+    },
+    {
+      "locale": "es",
+      "origin": "Groq openai/gpt-oss-20b",
+      "semantic_match": true
+    }
+  ],
+  "gemini_catalog_status": "verified",
+  "gemini_alternative": {
+    "provider": "gemini",
+    "configured": true,
+    "model": "gemini-2.5-flash",
+    "status": "failed",
+    "error": "offline (Gemini HTTP 404)"
+  }
+}
