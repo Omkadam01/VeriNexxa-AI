@@ -1,4 +1,41 @@
-# VeriNexxa
+# VeriNexxa AI
+
+**Healthcare Payment Integrity & Decision-Support Platform** — *Turning Complex Data into Trusted Decisions.*
+
+> **Repository note:** `Omkadam01/VeriNexxa-AI-Dev` is the private active development repository. The frozen hackathon submission remains untouched at `omkadam78/VeriNexxa-AI` (`https://verinexxa-demo.onrender.com`).
+
+## Core Capabilities
+
+- **High-Throughput Claims Engine (`claimguard/engine.py`, `registry.py`):** Quarter-aware PTP & MUE (`MAI 1–3`) adjudication with integer-keyed CSR indexing, vectorized aggregation, atomic hot reload, and exact historical replay.
+- **Cross-Claim Pattern Detection (`claimguard/patterns.py`):** Deterministic detection of exact duplicates, near-duplicates, split billing, rolling frequency spikes, and provider utilization anomalies (with zero-MAD ratio fallback) — strictly review indicators, never auto-denials.
+- **Temporal Policy Intelligence (`claimguard/policy.py`, `policy_intel.py`):** Strict effective/expiration applicability, jurisdiction checks, conflict detection, hybrid BM25 + exact-code retrieval, verbatim citation verification, abstention, claim-to-policy linkage, and hypothetical impact simulation.
+- **Extended Rule Studio (`claimguard/studio.py`, `studio_ext.py`, `ai.py`):** Supports `line_units`, `same_day_pair`, `rolling_frequency`, and `modifier_required` rules with Pydantic validation, conflict detection, dry-run simulation, mandatory human approval, and a TTL AI provider circuit breaker (Groq verified live, offline deterministic fallback always available).
+- **Scalable Analyst Audit Queue (`claimguard/audit.py`):** SQLite WAL append-only history, pre-sorted cache with live state overlay, cross-batch pagination/search/sorting, separate workflow `status` vs. `disposition` (false-positive feedback), `assignee`, configurable priority weights, and formula-safe CSV exports.
+- **Security & Access Control (`claimguard/auth.py`):** PBKDF2-HMAC-SHA256 authentication, signed `HttpOnly`/`SameSite=Lax`/`Secure` cookies, CSRF protection, brute-force lockout, `X-Robots-Tag: noindex`, HSTS, and CSP.
+
+## Verified Metrics (Development Release Candidate)
+
+- **12,164-finding Audit Queue:** P50 `22.7 ms` · P95 `28.4 ms` · P99 `30.4 ms` · Peak RSS `191.4 MiB`.
+- **10k-line hosted-profile batch:** `0.51 s` (`+5.2 MiB` RSS delta).
+- **512 MiB / 0.5 CPU Docker container CI:** Passed on GitHub Actions Linux runner (`python:3.12-slim`).
+- **1,250-scenario 5-pattern synthetic eval:** P=1.000, R=1.000, FPR=0.000 *(synthetic logic verification only — not real-world fraud accuracy)*.
+- **Full Technical Report:** [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md) · **Policy Provenance:** [docs/POLICY_PROVENANCE.md](docs/POLICY_PROVENANCE.md) · **Git Migration Plan:** [docs/MIGRATION_PLAN.md](docs/MIGRATION_PLAN.md)
+
+## Quick Start
+
+```sh
+python -m venv .venv
+python -m pip install -r requirements.lock
+python -m pytest -q --cov=claimguard
+python -m claimguard.platform_app --port 8770
+```
+
+## Important Disclaimers
+
+VeriNexxa AI is a **decision-support platform** for human analysts. It uses synthetic and public-use data only, is **not HIPAA-certified for identifiable patient data**, and does **not** automatically deny healthcare claims.
+
+---
+
 
 **Unified Healthcare Intelligence & Payment Integrity Platform** — *Turning Complex Data into Trusted Decisions.*
 

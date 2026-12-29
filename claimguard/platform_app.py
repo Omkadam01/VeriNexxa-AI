@@ -53,6 +53,7 @@ from .policy_intel import (
 from .registry import compare
 from .risk import RiskStore
 from .studio import Draft, author, explain
+from .studio_ext import ExtendedDraft, detect_extended_conflicts, simulate_extended_rule
 
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
@@ -693,6 +694,14 @@ def create_server(port: int, platform: VeriNexxaPlatform, bind_host: str = "127.
                 rule = app.studio.get(data.get("id"), int(data.get("revision")))
                 text, origin = explain(rule, data.get("mode", "auto"))
                 return self.json({"id": rule["id"], "revision": rule["revision"], "explanation": text, "origin": origin})
+            if route == "/api/studio/ext/simulate":
+                spec = ExtendedDraft.model_validate(data.get("rule"))
+                bid = data.get("batch") or (app.batches()[0]["id"] if app.batches() else "")
+                claims_df = read_claims(app.get_batch(bid)[0] / "raw.csv.gz") if bid else pd.DataFrame()
+                existing = app.studio.list()
+                res = simulate_extended_rule(spec, claims_df)
+                res["conflicts"] = detect_extended_conflicts(spec, existing)
+                return self.json(res)
             if route == "/api/simulate":
                 folder, batch = app.get_batch(data.get("batch"))
                 rule = app.studio.get(data.get("id"), int(data.get("revision")))
