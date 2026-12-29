@@ -2,7 +2,7 @@
 
 **Healthcare Payment Integrity & Decision-Support Platform** — *Turning Complex Data into Trusted Decisions.*
 
-> **Release Status:** `v1.0.0` release candidate (currently kept **private** pending final contributor and third-party licensing confirmation before public open-source release).
+> **Official Release:** `v1.0.0` (Public · MIT License · Copyright © 2026 Om Kiran Kadam).
 
 ## Core Capabilities
 
