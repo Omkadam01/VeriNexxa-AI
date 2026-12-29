@@ -2,7 +2,7 @@
 
 **Healthcare Payment Integrity & Decision-Support Platform** — *Turning Complex Data into Trusted Decisions.*
 
-> **Repository note:** `Omkadam01/VeriNexxa-AI-Dev` is the private active development repository. The frozen hackathon submission remains untouched at `omkadam78/VeriNexxa-AI` (`https://verinexxa-demo.onrender.com`).
+> **Release Status:** `v1.0.0` release candidate (currently kept **private** pending final contributor and third-party licensing confirmation before public open-source release).
 
 ## Core Capabilities
 

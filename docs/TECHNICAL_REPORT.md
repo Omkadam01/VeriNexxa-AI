@@ -1,8 +1,7 @@
-# VeriNexxa AI — Technical Report (Private Development Release Candidate)
+# VeriNexxa AI — Technical Report (v1.0.0)
 
-**Platform:** Healthcare Payment Integrity & Decision-Support Platform  
-**Repository:** `Omkadam01/VeriNexxa-AI-Dev` *(private development repository)*  
-**Frozen Hackathon Snapshot:** `omkadam78/VeriNexxa-AI` @ `2eedbe3b` (`https://verinexxa-demo.onrender.com`)  
+**Platform:** Independent Enterprise Healthcare Payment Integrity & Claims Intelligence Platform  
+**Official Repository:** `https://github.com/Omkadam01/VeriNexxa-AI` *(private pending final release confirmation)*  
 **Report Date:** 2026-12-29  
 
 ---
@@ -73,7 +72,7 @@ Python ThreadingHTTPServer + AuthManager (platform_app.py, auth.py)
 3. **Licensed CMS PTP archives pending** — combined official PTP+MUE evaluation requires accepting AMA CPT license terms.
 4. **Render free-tier constraints** — 15-minute idle spin-down (~50 s cold start) and ephemeral container SQLite storage.
 5. **Gemini HTTP 503 observed during prior live test** — Groq (`openai/gpt-oss-20b`) passed live; circuit breaker + offline fallback protect reliability.
-6. **Software licensing** — pending final review after hackathon evaluation and third-party rights check.
+6. **Software licensing** — MIT `LICENSE` draft prepared; pending final contributor and third-party rights confirmation prior to public release.
 
 ## 8. Future Opportunities
 

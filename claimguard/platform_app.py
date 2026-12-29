@@ -80,7 +80,7 @@ class VeriNexxaPlatform:
                 "name": "VeriNexxa",
                 "full_title": "VeriNexxa — Unified Healthcare Intelligence & Payment Integrity Platform",
                 "tagline": "Turning Complex Data into Trusted Decisions.",
-                "team": "Team Innovexxa",
+                "team": "VeriNexxa AI Engineering",
             },
             "mode": self.demo_mode,
             "admin_protected": self.demo_mode == "public",

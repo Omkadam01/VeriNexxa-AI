@@ -547,7 +547,7 @@ footer{{margin-top:24px;font-size:11px;color:#546781;border-top:1px solid #dce5e
 @media print{{button{{display:none}}}}
 </style></head><body>
 <header><div><h1>VeriNexxa — Unified Audit &amp; Compliance Report</h1>
-<small>Turning Complex Data into Trusted Decisions · Developed by Team Innovexxa</small></div>
+<small>Turning Complex Data into Trusted Decisions · Enterprise Payment Integrity Platform</small></div>
 <button id="report-print" type="button" style="padding:8px 14px;background:#08746d;color:#fff;border:0;border-radius:6px;cursor:pointer">Print / Save PDF</button></header>
 <script src="/report-print.js" defer></script>
 <div class="meta"><strong>Generated:</strong> {esc(_now())} &nbsp;|&nbsp;
