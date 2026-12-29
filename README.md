@@ -2,7 +2,16 @@
 
 **Healthcare Payment Integrity & Decision-Support Platform** — *Turning Complex Data into Trusted Decisions.*
 
-> **Official Release:** `v1.0.0` (Public · MIT License · Copyright © 2026 Om Kiran Kadam).
+> **Official Release:** `v1.0.0` (Public · MIT License · Copyright © 2026 Om Kiran Kadam)  
+> **Live Public Demo:** [https://verinexxa-ai.onrender.com](https://verinexxa-ai.onrender.com) · **Release Assets:** [v1.0.0](https://github.com/Omkadam01/VeriNexxa-AI/releases/tag/v1.0.0)
+
+## Product Demonstration
+
+[![VeriNexxa AI v1.0.0 Demonstration](docs/demo-thumbnail.png)](https://github.com/Omkadam01/VeriNexxa-AI/releases/download/v1.0.0/VeriNexxa-AI-v1.0.0-Demo.mp4)
+
+- **Watch / Download Video (1080p MP4, 02:37):** [VeriNexxa-AI-v1.0.0-Demo.mp4](https://github.com/Omkadam01/VeriNexxa-AI/releases/download/v1.0.0/VeriNexxa-AI-v1.0.0-Demo.mp4) · [Subtitles (SRT)](https://github.com/Omkadam01/VeriNexxa-AI/releases/download/v1.0.0/VeriNexxa-AI-v1.0.0-Demo.srt)
+- **Technical Report (8-page PDF):** [VeriNexxa-AI-Technical-Report.pdf](https://github.com/Omkadam01/VeriNexxa-AI/releases/download/v1.0.0/VeriNexxa-AI-Technical-Report.pdf)
+- **Presentation (16-slide deck):** [PDF](https://github.com/Omkadam01/VeriNexxa-AI/releases/download/v1.0.0/VeriNexxa-AI-Presentation.pdf) · [PPTX](https://github.com/Omkadam01/VeriNexxa-AI/releases/download/v1.0.0/VeriNexxa-AI-Presentation.pptx)
 
 ## Core Capabilities
 
