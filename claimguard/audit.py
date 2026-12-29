@@ -30,6 +30,7 @@ VALID_DISPOSITIONS = (
 DEFAULT_PRIORITY_WEIGHTS = {
     "claims_ptp_ind0": 85,
     "claims_mue": 75,
+    "claims_pattern": 72,
     "claims_ptp_ind1": 65,
     "claims_other": 60,
     "policy_prior_auth": 70,
@@ -67,6 +68,8 @@ class AuditStore:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.priority_config_path = self.path.parent / "priority_config.json"
+        self._pattern_cache: dict[str, dict] = {}
+        self._batch_findings_cache: dict[tuple[str, int], list[dict]] = {}
         with closing(self._conn()) as db:
             db.executescript("""
                 PRAGMA journal_mode=WAL;
@@ -270,7 +273,14 @@ class AuditStore:
             selected_batches = batches[:max(1, min(50, max_batches))]
         per_batch_limit = max(1, min(10_000, findings_per_batch))
         for b in selected_batches:
-            for f in workspace.first_findings(b["id"], per_batch_limit):
+            ck = (b["id"], per_batch_limit)
+            rows = self._batch_findings_cache.get(ck)
+            if rows is None:
+                rows = workspace.first_findings(b["id"], per_batch_limit)
+                if len(self._batch_findings_cache) > 12:
+                    self._batch_findings_cache.clear()
+                self._batch_findings_cache[ck] = rows
+            for f in rows:
                 fid = f"CLM-{b['id']}-{f['row']}-{f['rule_id']}"
                 if f["category"] == "PTP" and f.get("indicator") == 0:
                     prio = weights["claims_ptp_ind0"]
@@ -293,6 +303,45 @@ class AuditStore:
                     "priority_label": _priority_label(prio),
                     "provenance": b.get("provenance", "UNVERIFIED"),
                 })
+
+        # 1b. Cross-claim pattern indicators (from latest selected batch, bounded safely)
+        if selected_batches:
+            try:
+                from .engine import read_claims
+                from .patterns import detect_patterns
+                pat_batch = selected_batches[0]
+                if pat_batch.get("lines", 0) <= 25_000:
+                    folder, _ = workspace.get_batch(pat_batch["id"])
+                    pat_id = pat_batch["id"]
+                    pat_rep = self._pattern_cache.get(pat_id)
+                    if pat_rep is None:
+                        raw_path = folder / "raw.csv.gz"
+                        if raw_path.is_file():
+                            pat_rep = detect_patterns(
+                                read_claims(raw_path),
+                                provenance=pat_batch.get("provenance", "UNVERIFIED"),
+                            )
+                            if len(self._pattern_cache) > 16:
+                                self._pattern_cache.clear()
+                            self._pattern_cache[pat_id] = pat_rep
+                    if pat_rep:
+                        pat_prio = weights["claims_pattern"]
+                        for pf in pat_rep["findings"][:100]:
+                            items.append({
+                                "item_id": pf["finding_id"],
+                                "module": "claims",
+                                "batch_id": pat_batch["id"],
+                                "category": pf["pattern_type"],
+                                "rule_id": pf["code"],
+                                "title": f"{pf['pattern_type']} · {pf['code']} ({pf['provider_id']})",
+                                "summary": pf["supporting_evidence"],
+                                "source": f"Pattern detector · {', '.join(pf['related_claim_ids'][:4]) or 'cohort'}",
+                                "priority_score": max(pat_prio, pf["priority_score"]) if pf["severity"] == "High" else pat_prio,
+                                "priority_label": _priority_label(max(pat_prio, pf["priority_score"]) if pf["severity"] == "High" else pat_prio),
+                                "provenance": pf["provenance"],
+                            })
+            except Exception:
+                pass
 
         # 2. Policy variation findings (compared against Medicare baseline)
         if not batch_id:

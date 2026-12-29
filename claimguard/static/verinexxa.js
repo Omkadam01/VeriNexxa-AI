@@ -7,7 +7,7 @@ const ctx = {
   impact: null, compare: null, draft: null, explanation: null,
   policyData: null, policyService: "", policyComp: null, policyAnswer: null, policyDetail: null,
   riskData: null, riskCategory: "", riskQuery: "", riskPage: 0, riskUpload: false,
-  auditData: null, auditMod: "", auditStatus: "", auditPage: 0, auditFocus: null,
+  auditData: null, auditMod: "", auditStatus: "", auditDisp: "", auditQuery: "", auditSort: "priority_desc", auditPage: 0, auditFocus: null,
   policyQuery: "", policyTab: "comparison", policyTools: "",
   tourIdx: -1,
   authSession: null, csrfToken: "",
@@ -167,7 +167,7 @@ function resetOperatorView() {
     draft: null, explanation: null, impact: null, compare: null, policyData: null, policyComp: null,
     policyAnswer: null, policyDetail: null, policyService: "", policyQuery: "", policyTab: "comparison", policyTools: "",
     riskData: null, riskCategory: "", riskQuery: "", riskPage: 0, riskUpload: false,
-    auditData: null, auditMod: "", auditStatus: "", auditPage: 0, auditFocus: null,
+    auditData: null, auditMod: "", auditStatus: "", auditDisp: "", auditQuery: "", auditSort: "priority_desc", auditPage: 0, auditFocus: null,
   });
 }
 
@@ -665,43 +665,75 @@ async function viewRisk() {
         <p>${e(label("Precision"))} ${pct(r.synthetic_validation.precision)} · ${e(label("Recall"))} ${pct(r.synthetic_validation.recall)} · F1 ${pct(r.synthetic_validation.f1)}</p></details>` : "");
 }
 
+const reviewDispositions = ["Unreviewed", "Confirmed Issue", "False Positive", "Insufficient Documentation", "Needs Policy Clarification"];
 async function viewAudit() {
-  const q = await api("/api/audit/queue?" + qs({ module:ctx.auditMod, status:ctx.auditStatus }));
+  const [q, fb] = await Promise.all([
+    api("/api/audit/queue?" + qs({
+      module: ctx.auditMod, status: ctx.auditStatus, disposition: ctx.auditDisp,
+      q: ctx.auditQuery, sort: ctx.auditSort, page: ctx.auditPage, page_size: 25,
+    })),
+    api("/api/audit/feedback"),
+  ]);
   ctx.auditData = q;
+  ctx.auditPage = q.page || 0;
   const focused = ctx.auditFocus;
   ctx.auditFocus = null;
-  const match = focused ? q.items.findIndex(item => item.item_id === focused) : -1;
-  if (match >= 0) ctx.auditPage = Math.floor(match / 10);
-  const slice = listPage(q.items, ctx.auditPage);
-  ctx.auditPage = slice.page;
-  const rows = slice.items.map(i => {
+  const rows = q.items.map(i => {
     const review = ctx.state.can_modify ? `<details><summary>${e(label("Review finding"))}</summary><div class="explain flow" data-audit-edit>
       <label>Status<select data-st="${e(i.item_id)}">${reviewStatuses.map(s =>
         `<option value="${e(s)}" ${s === i.status ? "selected" : ""}>${e(statusName(s))}</option>`).join("")}</select></label>
+      <label>Disposition<select data-dp="${e(i.item_id)}">${reviewDispositions.map(d =>
+        `<option value="${e(d)}" ${d === (i.disposition || "Unreviewed") ? "selected" : ""}>${e(d)}</option>`).join("")}</select></label>
+      <label>Assignee<input data-as="${e(i.item_id)}" value="${e(i.assignee || "")}" maxlength="80" placeholder="Analyst name"></label>
       <label>Reviewer note<input data-cm="${e(i.item_id)}" value="${e(i.comment || "")}" maxlength="600"></label>
       ${btn("Save", "aud-save", `data-id="${e(i.item_id)}" data-mod="${e(i.module)}" data-write`)} </div></details>` : "";
+    const dispBadge = i.disposition && i.disposition !== "Unreviewed"
+      ? ` ${badge(i.disposition, i.disposition === "False Positive" ? "warn" : i.disposition === "Confirmed Issue" ? "ok" : "info")}` : "";
+    const assigneeLine = i.assignee ? ` · ${e(i.assignee)}` : "";
     return tr([
-      `<strong>${e(i.title)}</strong><small>${e(label(moduleNames[i.module] || i.module))} · <code>${e(i.item_id)}</code></small>
+      `<strong>${e(i.title)}</strong><small>${e(label(moduleNames[i.module] || i.module))} · <code>${e(i.item_id)}</code>${assigneeLine}</small>
       <details ${focused === i.item_id ? "open" : ""}><summary>${e(label("View evidence"))}</summary><div class="explain" data-source-text>${e(i.summary)}<small>${e(i.source)}</small></div></details>`,
       badge(`${label(i.priority_label)} · ${n(i.priority_score)}`, i.priority_label === "High" ? "warn" : "info"),
-      badge(statusName(i.status), i.status === "Escalated" ? "warn" : i.status === "Resolved" ? "ok" : ""),
+      badge(statusName(i.status), i.status === "Escalated" ? "warn" : i.status === "Resolved" ? "ok" : "") + dispBadge,
       e(sourceName(i.provenance)), ...(ctx.state.can_modify ? [review] : []),
     ]);
   }).join("");
+  const fbStats = `<section class="stats">${card("Reviewed", n(fb.total_records), `${n(fb.decided_records)} decided`, "audit")
+    + card("Confirmed Issues", n(fb.by_disposition?.["Confirmed Issue"] || 0), "Human-confirmed leads", "shield")
+    + card("False Positives", n(fb.by_disposition?.["False Positive"] || 0), "Marked FP by analysts", "clock")
+    + card("FP Rate", fb.overall_false_positive_rate == null ? "—" : pct(fb.overall_false_positive_rate), "Feedback-derived", "risk")}</section>`;
   const filter = `<div class="toolbar">
+    <label>Search<input id="aud-q" value="${e(ctx.auditQuery)}" placeholder="ID, rule, claim…"></label>
     <label>Module<select id="aud-mod"><option value="">All modules</option>${Object.entries(moduleNames).map(([v,nm]) =>
       `<option value="${v}" ${ctx.auditMod === v ? "selected" : ""}>${e(label(nm))}</option>`).join("")}</select></label>
     <label>Status<select id="aud-st"><option value="">All statuses</option>${reviewStatuses.map(s =>
       `<option value="${e(s)}" ${ctx.auditStatus === s ? "selected" : ""}>${e(statusName(s))}</option>`).join("")}</select></label>
+    <label>Disposition<select id="aud-dp"><option value="">All dispositions</option>${reviewDispositions.map(d =>
+      `<option value="${e(d)}" ${ctx.auditDisp === d ? "selected" : ""}>${e(d)}</option>`).join("")}</select></label>
+    <label>Sort<select id="aud-sort">
+      <option value="priority_desc" ${ctx.auditSort === "priority_desc" ? "selected" : ""}>Priority (high → low)</option>
+      <option value="priority_asc" ${ctx.auditSort === "priority_asc" ? "selected" : ""}>Priority (low → high)</option>
+      <option value="updated_desc" ${ctx.auditSort === "updated_desc" ? "selected" : ""}>Recently updated</option>
+      <option value="module_asc" ${ctx.auditSort === "module_asc" ? "selected" : ""}>Module</option>
+    </select></label>
+    ${btn("Apply", "aud-apply", "", true)}
     <span class="count">${n(q.total)} ${e(label("matching findings"))}</span>
   </div>`;
+  const prioPanel = ctx.state.can_modify && q.priority_weights ? `<details class="panel-disclosure"><summary>${e(label("Priority weights configuration"))}</summary>
+    <div class="explain flow" data-prio-form>
+      <div class="grid">${Object.entries(q.priority_weights).map(([k,v]) =>
+        `<label>${e(k)}<input type="number" min="0" max="100" data-pw="${e(k)}" value="${n(v)}"></label>`).join("")}</div>
+      ${btn("Save priority weights", "aud-prio-save", "data-write")}
+    </div></details>` : "";
   const exports = `<details class="compact-menu"><summary class="menu-button">${icon("download")}${e(label("Export queue"))}</summary><div class="menu-panel">
     <a class="button secondary" data-download="unified-audit.csv" href="/api/audit/export">${e(t("btn_export_csv"))}</a>
+    <a class="button secondary" data-download="analyst-feedback.csv" href="/api/audit/export?mode=feedback">Feedback CSV</a>
     <a class="button secondary" data-report href="/api/audit/report" target="_blank" rel="noopener">${e(t("btn_print"))}</a></div></details>`;
-  return titleBar("Audit & Compliance", "Review and document findings from Claims, Policy and Risk.", exports)
-    + panel("Review queue", "Priority is a review heuristic.", filter + (rows
-      ? tbl(["Finding", "Priority", "Status", "Provenance", ...(ctx.state.can_modify ? ["Action"] : [])], rows, "Review queue")
-      : empty("No items match the current filter.")) + pager("audit", slice.page, slice.pages, q.items.length, slice.limit));
+  return titleBar("Audit & Compliance", "Review, assign, and record human dispositions across Claims, Patterns, Policy and Risk.", exports)
+    + fbStats
+    + panel("Review queue", "Priority is a configurable heuristic — never a fraud probability.", filter + (rows
+      ? tbl(["Finding", "Priority", "Status / Disposition", "Provenance", ...(ctx.state.can_modify ? ["Action"] : [])], rows, "Review queue")
+      : empty("No items match the current filter.")) + pager("audit", q.page || 0, Math.max(1, q.total_pages || 1), q.total, q.page_size || 25) + prioPanel);
 }
 
 function renderTour() {
@@ -1079,17 +1111,38 @@ main.addEventListener("click", ev => {
       Object.assign(ctx,{riskCategory:"",riskQuery:"",riskPage:0});
       notify("Synthetic rate data restored.");
     },
+    "aud-apply": () => {
+      Object.assign(ctx, {
+        auditQuery: value("aud-q"),
+        auditMod: value("aud-mod"),
+        auditStatus: value("aud-st"),
+        auditDisp: value("aud-dp"),
+        auditSort: value("aud-sort"),
+        auditPage: 0,
+      });
+    },
+    "aud-prio-save": async () => {
+      const form = b.closest("[data-prio-form]");
+      const weights = {};
+      for (const inp of form.querySelectorAll("input[data-pw]")) {
+        weights[inp.dataset.pw] = Number(inp.value);
+      }
+      await api("/api/audit/priority-config", { weights });
+      notify("Priority weights saved.");
+    },
     "aud-save": async () => {
       const edit = b.closest("[data-audit-edit]");
       const status = edit.querySelector("select[data-st]").value;
+      const disposition = edit.querySelector("select[data-dp]")?.value || "Unreviewed";
+      const assignee = edit.querySelector("input[data-as]")?.value || "";
       await api("/api/audit/update",{item_id:b.dataset.id,module:b.dataset.mod,status,
-        comment:edit.querySelector("[data-cm]").value,actor:"Reviewer"});
+        disposition,assignee,comment:edit.querySelector("[data-cm]").value,actor:"Reviewer"});
       notify("Review saved.");
     },
   };
   const handler = handlers[action];
   if (!handler) return;
-  mutate(handler,b,["run-fixture","run-carrier","batch-replay","bench-run","d-approve","rl-pub","rl-back","risk-reset","aud-save"].includes(action))
+  mutate(handler,b,["run-fixture","run-carrier","batch-replay","bench-run","d-approve","rl-pub","rl-back","risk-reset","aud-save","aud-prio-save"].includes(action))
     .then(() => {
       if (action === "policy-tool" && ctx.policyTools) {
         field(ctx.policyTools === "ask" ? "pol-q" : "pol-file")?.focus();

@@ -42,6 +42,7 @@ from .auth import AuthManager
 from .demo import QUARTERS, demo_rules, traffic
 from .engine import read_claims
 from .i18n import SUPPORTED_LANGUAGES
+from .patterns import PatternConfig, detect_patterns, export_patterns_csv
 from .policy import PolicyStore
 from .registry import compare
 from .risk import RiskStore
@@ -397,6 +398,23 @@ def create_server(port: int, platform: VeriNexxaPlatform, bind_host: str = "127.
                 if url.path == "/api/risk/export":
                     return self.send_payload(view.risk.export_csv(), "text/csv; charset=utf-8",
                                              attachment="verinexxa-risk-findings.csv")
+                # Cross-claim pattern intelligence endpoints
+                if url.path == "/api/patterns/analyze":
+                    bid = params.get("batch") or (app.batches()[0]["id"] if app.batches() else "")
+                    if not bid:
+                        return self.json(detect_patterns(pd.DataFrame()))
+                    folder, bmeta = app.get_batch(bid)
+                    rep = detect_patterns(read_claims(folder / "raw.csv.gz"), provenance=bmeta.get("provenance", "UNVERIFIED"))
+                    rep["batch_id"] = bid
+                    return self.json(rep)
+                if url.path == "/api/patterns/export":
+                    bid = params.get("batch") or (app.batches()[0]["id"] if app.batches() else "")
+                    folder, bmeta = app.get_batch(bid)
+                    rep = detect_patterns(read_claims(folder / "raw.csv.gz"), provenance=bmeta.get("provenance", "UNVERIFIED"))
+                    return self.send_payload(
+                        export_patterns_csv(rep), "text/csv; charset=utf-8",
+                        attachment=f"verinexxa-patterns-{bid}.csv",
+                    )
                 # Audit endpoints
                 if url.path == "/api/audit/queue":
                     return self.json(view.audit.build_queue(
@@ -663,6 +681,14 @@ def create_server(port: int, platform: VeriNexxaPlatform, bind_host: str = "127.
             # Risk reset
             if route == "/api/risk/reset":
                 return self.json(platform.risk.reset_demo())
+            # Pattern analysis with custom thresholds (admin)
+            if route == "/api/patterns/analyze":
+                bid = data.get("batch") or (app.batches()[0]["id"] if app.batches() else "")
+                folder, bmeta = app.get_batch(bid)
+                cfg = PatternConfig.from_dict(data.get("config"))
+                rep = detect_patterns(read_claims(folder / "raw.csv.gz"), config=cfg, provenance=bmeta.get("provenance", "UNVERIFIED"))
+                rep["batch_id"] = bid
+                return self.json(rep)
             # Audit workflow & feedback update
             if route == "/api/audit/priority-config":
                 return self.json(platform.audit.set_priority_weights(data.get("weights"), actor=actor))

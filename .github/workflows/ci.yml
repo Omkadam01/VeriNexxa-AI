@@ -92,3 +92,34 @@ jobs:
           else:
               raise SystemExit('Server failed to start within 15s')
           "
+
+      - name: Verify pinned lockfile compatibility (Python 3.12)
+        run: python -m pip check
+
+      - name: Build & test 512 MiB memory-constrained Docker container
+        run: |
+          docker build -t verinexxa-ci:512m .
+          docker run -d --name verinexxa-512m --memory=512m --cpus=0.5 \
+            -p 127.0.0.1:8780:8765 \
+            -e CLAIMGUARD_DEMO_MODE=readonly \
+            verinexxa-ci:512m
+          trap "docker logs verinexxa-512m || true; docker rm -f verinexxa-512m || true" EXIT
+          python -c "
+          import json, time, urllib.request
+          for _ in range(40):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8780/healthz', timeout=2) as r:
+                      health = json.loads(r.read().decode())
+                      assert r.status == 200 and health['status'] == 'ok', health
+                      print('DOCKER 512M HEALTH OK:', health)
+                  with urllib.request.urlopen('http://127.0.0.1:8780/api/patterns/analyze', timeout=10) as r:
+                      pat = json.loads(r.read().decode())
+                      assert r.status == 200 and 'by_pattern' in pat, pat
+                      print('DOCKER 512M PATTERNS OK:', pat['total_findings'])
+                  break
+              except Exception:
+                  time.sleep(0.5)
+          else:
+              raise SystemExit('512 MiB Docker container failed to become healthy within 20s')
+          "
+          docker stats --no-stream verinexxa-512m
