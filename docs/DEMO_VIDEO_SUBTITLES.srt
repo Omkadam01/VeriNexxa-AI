@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:25,000
+Healthcare payment integrity teams process millions of claim lines under shifting quarterly edits and complex payer policies. Manual checks and opaque flags slow analysts down.
+
+2
+00:00:25,000 --> 00:00:50,000
+Meet VeriNexxa AI version 1.0 — an independent, explainable healthcare payment integrity and claims intelligence platform designed for human-in-the-loop review.
+
+3
+00:00:50,000 --> 00:01:15,000
+Built in Python with zero external database dependencies, VeriNexxa AI runs securely behind signed HttpOnly sessions and fits comfortably inside a 512 megabyte container.
+
+4
+00:01:15,000 --> 00:01:45,000
+Its deterministic claims engine resolves every line by date of service, checks PTP pairs and MUE limits using vectorized integer indexing, and supports atomic hot reload with zero dropped IDs.
+
+5
+00:01:45,000 --> 00:02:15,000
+Cross-claim pattern detection surfaces exact duplicates, near-duplicates, split billing, rolling frequency spikes, and provider utilization outliers — always paired with legitimate explanations.
+
+6
+00:02:15,000 --> 00:02:45,000
+Temporal Policy Intelligence enforces effective and expiration dates, detects overlapping conflicts, verifies verbatim citations, and abstains explicitly whenever evidence is insufficient.
+
+7
+00:02:45,000 --> 00:03:10,000
+Analysts triage findings in one unified queue delivering 28.4 millisecond P95 latency over 12,164 findings, recording dispositions, assignments, and false-positive feedback.
+
+8
+00:03:10,000 --> 00:03:35,000
+In the extended Rule Studio, teams author rolling-frequency and modifier-required rules with dry-run simulation and mandatory human approval. AI providers fail over safely through a circuit breaker.
+
+9
+00:03:35,000 --> 00:04:00,000
+With 71 automated tests passing, 84 percent coverage, and 512 megabyte Docker CI verified, VeriNexxa AI delivers transparent decision support — never automatic denials. Explore VeriNexxa AI on GitHub.
